@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePagePath, renderDirectionSwitch, renderHeader, renderToolIndex } from "../index.mjs";
+import { parsePagePath, renderDirectionSwitch, renderHeader, renderPracticePromo, renderToolIndex } from "../index.mjs";
 
 describe("parsePagePath", () => {
   it("分出介面語言與頁面", () => {
@@ -65,9 +65,9 @@ describe("renderDirectionSwitch", () => {
 });
 
 describe("renderToolIndex", () => {
-  it("列出全部七個工具，目前這頁標成 aria-current", () => {
+  it("列出全部七個工具加上練習，目前這頁標成 aria-current", () => {
     const html = renderToolIndex({ htmlPath: "/en/romanize/zh/index.html" });
-    expect(html.match(/class="lang-card"/g)).toHaveLength(7);
+    expect(html.match(/class="lang-card"/g)).toHaveLength(8);
     expect(html).toContain("All tools");
     expect(html).toContain('href="/en/dubeolsik/"');
     expect(html).toContain('href="/en/romanize/zh/" aria-current="page"');
@@ -82,5 +82,30 @@ describe("renderToolIndex", () => {
     expect(converting).toMatch(/^外文轉羅馬拼音/);
     expect(converting.match(/class="lang-card"/g)).toHaveLength(4);
     expect(converting).toContain('href="/romanize/th/"');
+  });
+});
+
+describe("Latype Practice", () => {
+  it("頁首的練習連結只在韓文頁和練習頁出現，練習頁標成 aria-current", () => {
+    expect(renderHeader({ htmlPath: "/index.html" })).toContain('<a class="header-practice" href="/practice/">練習</a>');
+    expect(renderHeader({ htmlPath: "/en/dubeolsik/index.html" })).toContain('href="/en/practice/">Practice</a>');
+    expect(renderHeader({ htmlPath: "/romanize/index.html" })).toContain("header-practice");
+    expect(renderHeader({ htmlPath: "/practice/lesson/index.html" })).toContain('class="header-practice" href="/practice/" aria-current="page"');
+    for (const htmlPath of ["/en/ja/index.html", "/romanize/zh/index.html", "/romanize/th/index.html", "/privacy/index.html"]) {
+      expect(renderHeader({ htmlPath }), htmlPath).not.toContain("header-practice");
+    }
+  });
+
+  it("導流卡片只放在韓文頁", () => {
+    expect(renderPracticePromo({ htmlPath: "/index.html" })).toContain('href="/practice/"');
+    expect(renderPracticePromo({ htmlPath: "/en/dubeolsik/index.html" })).toContain('href="/en/practice/"');
+    expect(renderPracticePromo({ htmlPath: "/ja/index.html" })).toBe("");
+    expect(renderPracticePromo({ htmlPath: "/practice/index.html" })).toBe("");
+  });
+
+  it("工具清單最後一組是練習", () => {
+    const html = renderToolIndex({ htmlPath: "/en/index.html" });
+    const groups = html.split('<h3 class="tool-group-title">');
+    expect(groups.at(-1)).toContain('href="/en/practice/"');
   });
 });

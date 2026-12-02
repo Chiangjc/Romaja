@@ -91,18 +91,12 @@
         <div class="page-intro">
           <h1>用羅馬字打日文</h1>
           <p class="lede">
-            打羅馬拼音，自動轉成日文假名。日文本來就有標準的羅馬字輸入規則，跟手機、電腦內建的日文輸入法一樣，不用另外學。
+            日文本來就有標準的羅馬字輸入規則，打羅馬拼音，自動轉成日文假名。
           </p>
           <!--direction-switch-->
         </div>
 
         <div class="tool-card">
-          <p class="spelling-note">
-            <strong>促音要把子音打兩次：</strong>
-            <span class="example-pair"><span class="ok">kekkon</span></span>
-            <span class="example-pair"><span class="no">kekon</span></span>
-          </p>
-
           <div class="mode-switch" role="group" aria-label="假名切換">
             <button type="button" id="mode-hira" class="mode-btn active" aria-pressed="true">あ 平假名</button>
             <button type="button" id="mode-kata" class="mode-btn" aria-pressed="false">ア 片假名</button>
@@ -126,6 +120,12 @@
             ></div>
           </div>
           <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
+
+          <p class="spelling-note">
+            <strong>促音要把子音打兩次：</strong>
+            <span class="example-pair"><span class="ok">kekkon</span></span>
+            <span class="example-pair"><span class="no">kekon</span></span>
+          </p>
 
           <div class="actions">
             <button id="copy" type="button">複製</button>

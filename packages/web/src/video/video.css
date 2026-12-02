@@ -1,0 +1,472 @@
+/* 影片練習頁（practice.ts） */
+
+.video-card {
+  padding: 1rem;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-frame iframe,
+.video-frame #player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 蓋在影片上：點影片＝重播這一句，也擋掉 iframe 搶走鍵盤焦點 */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.video-overlay:hover {
+  border: 0;
+}
+
+.video-overlay.idle {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.video-overlay.idle::after {
+  content: "▶";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4rem;
+  height: 4rem;
+  line-height: 4rem;
+  border-radius: 50%;
+  background: var(--grid);
+  color: #fff;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.video-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0.9rem 0 0.6rem;
+  font-size: 0.85rem;
+}
+
+.video-progress {
+  font-family: var(--font-mono);
+  color: var(--ink-soft);
+  margin-right: auto;
+}
+
+.video-modes {
+  display: inline-flex;
+}
+
+.video-modes button {
+  padding: 0.3rem 0.8rem;
+  font-weight: 400;
+}
+
+.video-modes button + button {
+  border-left: 0;
+}
+
+.video-modes button[aria-checked="true"] {
+  background: var(--grid);
+  border-color: var(--grid);
+  color: #fff;
+  font-weight: 700;
+}
+
+.video-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink-soft);
+}
+
+.video-speed select {
+  font: inherit;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+/* 題目：聽寫模式是一排空格子，抄打模式是整句字幕 */
+.video-prompt {
+  min-height: 2.6rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  word-break: keep-all;
+}
+
+.video-prompt .blank {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.06em;
+  vertical-align: -0.12em;
+  border-bottom: 2px solid var(--border);
+  background: var(--subtle);
+}
+
+.video-editor {
+  min-height: 3.6rem;
+}
+
+.video-result {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--subtle);
+}
+
+.video-result-status {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.video-result-status.ok {
+  color: var(--success);
+}
+
+.video-result-status.wrong {
+  color: var(--danger);
+}
+
+.video-result-row {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.2rem 0;
+  font-size: 1.05rem;
+}
+
+.video-result-label {
+  flex: 0 0 4.5em;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  padding-top: 0.2rem;
+}
+
+.video-result-body {
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+.video-result-row.mono .video-result-body {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.video-result .miss {
+  color: var(--danger);
+  background: rgba(179, 38, 30, 0.1);
+  border-bottom: 2px solid var(--danger);
+}
+
+.video-result .extra {
+  color: var(--danger);
+  text-decoration: line-through;
+}
+
+.video-actions {
+  margin-top: 0.9rem;
+}
+
+.video-actions #check {
+  background: var(--grid);
+  border-color: var(--grid);
+  color: #fff;
+}
+
+.video-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.video-keys {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.video-keys kbd {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0 0.3em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  background: #fff;
+}
+
+.video-done p {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.video-error {
+  margin-top: 1.5rem;
+  color: var(--danger);
+}
+
+.practice-back {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+}
+
+.practice-back a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.practice-back a:hover {
+  color: var(--grid);
+}
+
+/* 두벌식按鍵提示：一個音節一組 */
+.video-result .keys .video-result-body {
+  word-spacing: 0.9em;
+}
+
+.video-result .key-syl + .key-syl {
+  margin-left: 0.2em;
+}
+
+.video-kbd {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
+}
+
+.video-kbd summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.video-kbd .kbd-legend {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ── 影片選單（menu.ts） ── */
+
+.practice-continue {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--subtle);
+  color: inherit;
+  text-decoration: none;
+}
+
+.practice-continue:hover {
+  border-color: var(--grid);
+}
+
+.practice-continue-thumb {
+  width: 7.5rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  flex: none;
+}
+
+.practice-continue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.practice-continue-title {
+  font-weight: 700;
+}
+
+.practice-continue-meta {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.practice-continue-btn {
+  flex: none;
+  padding: 0.45rem 0.9rem;
+  background: var(--grid);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.practice-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.practice-search {
+  flex: 1 1 14rem;
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.practice-levels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.practice-levels button {
+  padding: 0.3rem 0.75rem;
+  font-weight: 400;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.practice-levels button[aria-checked="true"] {
+  background: var(--grid);
+  border-color: var(--grid);
+  color: #fff;
+  font-weight: 700;
+}
+
+.practice-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.practice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.practice-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--subtle);
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.practice-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s;
+}
+
+.practice-card:hover .practice-card-media img {
+  transform: scale(1.03);
+}
+
+.practice-card-level,
+.practice-card-len {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+}
+
+.practice-card-level {
+  top: 0.4rem;
+  left: 0.4rem;
+  background: #fff;
+  color: var(--grid);
+}
+
+.practice-card-len {
+  bottom: 0.4rem;
+  right: 0.4rem;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.practice-card-title {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.practice-card:hover .practice-card-title {
+  color: var(--grid);
+}
+
+.practice-card-channel,
+.practice-card-note {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.practice-card-progress {
+  display: block;
+  height: 3px;
+  margin-top: 0.3rem;
+  background: var(--border);
+}
+
+.practice-card-progress span {
+  display: block;
+  height: 100%;
+  background: var(--grid);
+}
+
+.practice-empty {
+  color: var(--ink-soft);
+}
+
+/* display:flex 會蓋過 hidden 屬性 */
+.practice-continue[hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .practice-continue {
+    flex-wrap: wrap;
+  }
+
+  .practice-continue-thumb {
+    width: 5.5rem;
+  }
+
+  .practice-continue-text {
+    flex: 1 1 0;
+    margin-right: 0;
+  }
+
+  .practice-continue-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}

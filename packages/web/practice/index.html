@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>韓文打字練習｜看韓團電台、綜藝影片聽打韓文（두벌식／羅馬拼音）</title>
+    <meta name="description" content="免費的韓文打字練習：挑一段 K-pop 電台、訪談或綜藝，影片播一句停一句，把聽到的韓文打出來。用두벌식鍵盤或羅馬拼音都可以，打錯會標出錯字和要按的鍵，免登入、免安裝。" />
+    <link rel="canonical" href="https://latype.com/practice/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://latype.com/practice/" />
+    <link rel="alternate" hreflang="en" href="https://latype.com/en/practice/" />
+    <link rel="alternate" hreflang="x-default" href="https://latype.com/practice/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Latype" />
+    <meta property="og:title" content="韓文打字練習｜看韓團電台、綜藝影片聽打韓文（두벌식／羅馬拼音）" />
+    <meta property="og:description" content="免費的韓文打字練習：挑一段 K-pop 電台、訪談或綜藝，影片播一句停一句，把聽到的韓文打出來。用두벌식鍵盤或羅馬拼音都可以，打錯會標出錯字和要按的鍵，免登入、免安裝。" />
+    <meta property="og:url" content="https://latype.com/practice/" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://i.ytimg.com/vi/reek1DWLbJY/hqdefault.jpg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "不會두벌식也能練嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。練習頁可以切換成羅馬拼音，照韓文的拼寫打英文字母就會變成韓文。想學두벌식的話，答錯時會列出每個字要按的鍵，下面也有鍵位圖。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "聽寫和抄打有什麼不同？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "聽寫只聽聲音，畫面上只有空格，打完才看答案。抄打會把整句字幕顯示出來，適合剛開始熟悉鍵盤的時候。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "要登入或付費嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不用。打開就能練，練到哪裡記在你自己的瀏覽器裡，下次回來會接著上次的進度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "影片從哪裡來？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "影片直接由 YouTube 播放，版權屬原頻道。本站只提供每一句的時間和字幕，讓你一句一句練。"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <!--site-header-->
+
+    <div class="page">
+      <main>
+        <div class="page-intro">
+          <h1>Latype Practice：韓文打字練習</h1>
+          <p class="lede">挑一段 K-pop 電台、訪談或綜藝。影片播一句就停下來，把聽到的韓文打出來，對完答案再播下一句。預設用두벌식，也可以切換成羅馬拼音。</p>
+        </div>
+
+        <a class="practice-continue" id="continue" hidden>
+          <img class="practice-continue-thumb" alt="" />
+          <span class="practice-continue-text">
+            <span class="practice-continue-title"></span>
+            <span class="practice-continue-meta"></span>
+          </span>
+          <span class="practice-continue-btn">繼續練習</span>
+        </a>
+
+        <div class="practice-filters">
+          <input type="search" id="search" class="practice-search" placeholder="搜尋影片、頻道…" aria-label="搜尋影片、頻道…" />
+          <div class="practice-levels" role="radiogroup" aria-label="程度">
+            <button type="button" role="radio" data-level="">全部</button>
+            <button type="button" role="radio" data-level="beginner">入門</button>
+            <button type="button" role="radio" data-level="elementary">初級</button>
+            <button type="button" role="radio" data-level="intermediate">中級</button>
+            <button type="button" role="radio" data-level="advanced">高級</button>
+          </div>
+        </div>
+
+        <ul class="practice-grid" id="lessons">
+<!--lesson-list-->
+        </ul>
+        <p class="practice-empty" id="empty" hidden>沒有符合的影片。</p>
+        <section class="section">
+          <h2>怎麼練</h2>
+          <ol class="steps">
+            <li>挑一部影片。影片會播一句就停下來。</li>
+            <li>把聽到的韓文打出來，按 <code>Enter</code> 對答案。打錯的字會標出來，並附上正確的按鍵或拼法。</li>
+            <li>再按一次 <code>Enter</code> 播下一句。聽不清楚就點影片重播這一句，也可以把速度調慢。</li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h2>為什麼用두벌식練</h2>
+          <p>두벌식是韓國的標準鍵盤配置，韓國人用的電腦和手機幾乎都是這一套。用真的韓文句子練，比單獨背鍵位記得快，也順便練聽力和拼寫。還沒背熟鍵位的話，先切到羅馬拼音也可以。</p>
+        </section>
+
+        <section class="section faq">
+          <h2>常見問題</h2>
+
+          <div class="faq-item">
+            <h3>不會두벌식也能練嗎？</h3>
+            <p>可以。練習頁可以切換成羅馬拼音，照韓文的拼寫打英文字母就會變成韓文。想學두벌식的話，答錯時會列出每個字要按的鍵，下面也有鍵位圖。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>聽寫和抄打有什麼不同？</h3>
+            <p>聽寫只聽聲音，畫面上只有空格，打完才看答案。抄打會把整句字幕顯示出來，適合剛開始熟悉鍵盤的時候。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>要登入或付費嗎？</h3>
+            <p>不用。打開就能練，練到哪裡記在你自己的瀏覽器裡，下次回來會接著上次的進度。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>影片從哪裡來？</h3>
+            <p>影片直接由 YouTube 播放，版權屬原頻道。本站只提供每一句的時間和字幕，讓你一句一句練。</p>
+          </div>
+
+        </section>
+
+        <!--tool-index-->
+      </main>
+
+      <footer>
+        <p>影片由 YouTube 播放，版權屬原頻道。 <a href="/">回首頁</a></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/video/menu.ts"></script>
+  </body>
+</html>

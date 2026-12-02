@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Latype Practice | Type Korean along with K-pop videos</title>
+    <!-- 每一課都是同一頁加 ?id=，內容由 JavaScript 載入，對搜尋引擎是很薄的頁面：不收錄，讓選單頁 /practice/ 代表整個練習區。
+         連結照樣追，選單上的課程連結不會變成死路 -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!--site-header-->
+
+    <div class="page">
+      <main>
+        <div class="page-intro">
+          <p class="practice-back"><a href="/en/practice/">← All videos</a></p>
+          <h1 id="lesson-title">Latype Practice</h1>
+          <p class="lede" id="lesson-meta">Loading…</p>
+        </div>
+
+        <div class="tool-card video-card" id="practice" hidden>
+          <div class="video-frame">
+            <div id="player"></div>
+            <button type="button" class="video-overlay" id="video-overlay" aria-label="Replay this line"></button>
+          </div>
+
+          <div class="video-toolbar">
+            <span class="video-progress" id="progress"></span>
+            <div class="video-modes" role="radiogroup" aria-label="Keyboard">
+              <button type="button" data-input="dubeolsik" role="radio">두벌식</button>
+              <button type="button" data-input="romaja" role="radio">Romaja</button>
+            </div>
+            <div class="video-modes" role="radiogroup" aria-label="Practice mode">
+              <button type="button" data-mode="dictation" role="radio">Dictation</button>
+              <button type="button" data-mode="copy" role="radio">Copy</button>
+            </div>
+            <label class="video-speed">Speed
+              <select id="speed">
+                <option value="1">1×</option>
+                <option value="0.75">0.75×</option>
+                <option value="0.5">0.5×</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="video-prompt" id="prompt" aria-live="polite"></p>
+
+          <div class="editor-wrap">
+            <div
+              id="editor"
+              class="editor video-editor"
+              tabindex="0"
+              contenteditable="true"
+              inputmode="text"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              autocomplete="off"
+              role="textbox"
+            ></div>
+          </div>
+          <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
+
+          <div class="video-result" id="result" aria-live="polite" hidden></div>
+
+          <div class="actions video-actions">
+            <button type="button" id="check">Check</button>
+            <button type="button" id="replay">Replay</button>
+            <button type="button" id="hint">Hint</button>
+          </div>
+          <p class="video-keys"><kbd>Enter</kbd> check / next　<kbd>Tab</kbd> replay　<kbd>Shift</kbd>+<kbd>Tab</kbd> slow replay　<kbd>Ctrl</kbd>+<kbd>H</kbd> reveal a syllable</p>
+
+          <details class="video-kbd" id="kbd-map" open>
+            <summary>Dubeolsik key map</summary>
+            <p class="kbd-legend">The small <span class="kbd-shift-sample">blue letter</span> in a key's top-left corner needs Shift — Shift+R gives ㄲ. Switch your system keyboard to English first.</p>
+            <div class="kbd-scroll">
+              <div class="kbd-diagram">
+                <div class="kbd-row">
+                  <span class="kbd-key"><span class="kbd-shift">ㅃ</span><span class="kbd-jamo">ㅂ</span><span class="kbd-latin">q</span></span>
+                  <span class="kbd-key"><span class="kbd-shift">ㅉ</span><span class="kbd-jamo">ㅈ</span><span class="kbd-latin">w</span></span>
+                  <span class="kbd-key"><span class="kbd-shift">ㄸ</span><span class="kbd-jamo">ㄷ</span><span class="kbd-latin">e</span></span>
+                  <span class="kbd-key"><span class="kbd-shift">ㄲ</span><span class="kbd-jamo">ㄱ</span><span class="kbd-latin">r</span></span>
+                  <span class="kbd-key"><span class="kbd-shift">ㅆ</span><span class="kbd-jamo">ㅅ</span><span class="kbd-latin">t</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅛ</span><span class="kbd-latin">y</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅕ</span><span class="kbd-latin">u</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅑ</span><span class="kbd-latin">i</span></span>
+                  <span class="kbd-key"><span class="kbd-shift">ㅒ</span><span class="kbd-jamo">ㅐ</span><span class="kbd-latin">o</span></span>
+                  <span class="kbd-key"><span class="kbd-shift">ㅖ</span><span class="kbd-jamo">ㅔ</span><span class="kbd-latin">p</span></span>
+                </div>
+                <div class="kbd-row kbd-row-2">
+                  <span class="kbd-key"><span class="kbd-jamo">ㅁ</span><span class="kbd-latin">a</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㄴ</span><span class="kbd-latin">s</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅇ</span><span class="kbd-latin">d</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㄹ</span><span class="kbd-latin">f</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅎ</span><span class="kbd-latin">g</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅗ</span><span class="kbd-latin">h</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅓ</span><span class="kbd-latin">j</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅏ</span><span class="kbd-latin">k</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅣ</span><span class="kbd-latin">l</span></span>
+                </div>
+                <div class="kbd-row kbd-row-3">
+                  <span class="kbd-key"><span class="kbd-jamo">ㅋ</span><span class="kbd-latin">z</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅌ</span><span class="kbd-latin">x</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅊ</span><span class="kbd-latin">c</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅍ</span><span class="kbd-latin">v</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅠ</span><span class="kbd-latin">b</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅜ</span><span class="kbd-latin">n</span></span>
+                  <span class="kbd-key"><span class="kbd-jamo">ㅡ</span><span class="kbd-latin">m</span></span>
+                </div>
+                <div class="kbd-row kbd-space-row">
+                  <span class="kbd-key kbd-space">space</span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="tool-card video-done" id="done" hidden></div>
+        <p class="video-error" id="error" hidden></p>
+      </main>
+
+      <footer>
+        <p>Videos play through YouTube; rights belong to the original channels. <a href="/en/practice/">Latype Practice</a></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/video/practice.ts"></script>
+  </body>
+</html>

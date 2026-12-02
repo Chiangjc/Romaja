@@ -97,4 +97,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/privacy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/privacy/" />
   </url>
+  <url>
+    <loc>https://latype.com/practice/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/practice/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/practice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/practice/" />
+  </url>
+  <url>
+    <loc>https://latype.com/en/practice/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/practice/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/practice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/practice/" />
+  </url>
 </urlset>

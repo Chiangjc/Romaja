@@ -1,7 +1,7 @@
 // latype.com 的導覽
 //
 // 頁首、⇄ 方向切換列、頁面底部的工具清單都從這一份工具清單產生，在 Vite 建置時把 HTML 裡的
-// <!--site-header-->、<!--direction-switch-->、<!--tool-index--> 換成實際的標記。
+// <!--site-header-->、<!--direction-switch-->、<!--practice-promo-->、<!--tool-index--> 換成實際的標記。
 // 之後加語言或工具只改 LANGUAGES。
 //
 // 導覽的邏輯是「先選語言，再選工具」：
@@ -87,6 +87,16 @@ export const LANGUAGES = [
   },
 ];
 
+// Latype Practice：看韓文影片練打字。目前只有韓文，所以頁首的「練習」按鈕和導流卡片只出現在韓文頁
+// （和練習頁本身）；工具清單每頁都有，讓其他語言的頁面也連得到。
+export const PRACTICE = {
+  path: "/practice/",
+  lang: "ko",
+  label: { zh: "練習", en: "Practice" },
+  title: { zh: "Latype Practice：看韓團影片練韓文打字", en: "Latype Practice: type Korean along with K-pop videos" },
+  sample: { zh: ["聽一句", "打一句"], en: ["Hear a line", "type it"] },
+};
+
 /** 一個語言的所有工具，攤平成 { kind, path, title, sample } */
 function toolsOf(lang) {
   return [
@@ -141,6 +151,12 @@ export function renderHeader({ htmlPath }) {
     return `            <a href="${esc(localize(target.path, ui))}"${attr}>${esc(lang.name[ui])}</a>`;
   });
 
+  const inPractice = page.startsWith(PRACTICE.path);
+  const showPractice = inPractice || current?.lang.id === PRACTICE.lang;
+  const practice = showPractice
+    ? `\n          <a class="header-practice" href="${localize(PRACTICE.path, ui)}"${inPractice ? ' aria-current="page"' : ""}>${esc(PRACTICE.label[ui])}</a>`
+    : "";
+
   const other = ui === "en" ? localize(page, "zh") : localize(page, "en");
   const toggle =
     ui === "en"
@@ -153,7 +169,7 @@ export function renderHeader({ htmlPath }) {
         <div class="header-nav">
           <nav class="tool-switch" aria-label="${ui === "en" ? "Language" : "語言"}">
 ${tabs.join("\n")}
-          </nav>
+          </nav>${practice}
           <span class="header-divider" aria-hidden="true"></span>
           ${toggle}
         </div>
@@ -236,11 +252,50 @@ export function renderToolIndex({ htmlPath }) {
 ${cards.join("\n")}
           </ul>`;
   });
+  const practiceAttr = page.startsWith(PRACTICE.path) ? ' aria-current="page"' : "";
+  groups.push(`          <h3 class="tool-group-title">${ui === "en" ? "Practice" : "練習"}</h3>
+          <ul class="lang-list">
+            <li>
+              <a class="lang-card" href="${esc(localize(PRACTICE.path, ui))}"${practiceAttr}>
+                <span class="lang-card-name">${esc(PRACTICE.title[ui])}</span>
+                <span class="lang-card-sample"><span class="lang-card-src">${esc(PRACTICE.sample[ui][0])}</span> → ${esc(PRACTICE.sample[ui][1])}</span>
+              </a>
+            </li>
+          </ul>`);
   const heading = ui === "en" ? "All tools" : "所有工具";
   return `<section class="section tool-index" aria-labelledby="tool-index-title">
           <h2 id="tool-index-title">${heading}</h2>
 ${groups.join("\n")}
         </section>`;
+}
+
+const PROMO = {
+  zh: {
+    title: "看韓團電台、綜藝練韓文打字",
+    text: "影片播一句停一句，把聽到的韓文打出來。用두벌식或羅馬拼音都可以。",
+    go: "挑一部影片開始 →",
+  },
+  en: {
+    title: "Type Korean along with K-pop radio and variety shows",
+    text: "The video stops after each line and you type what you heard — on Dubeolsik or with romanization.",
+    go: "Pick a video →",
+  },
+};
+
+/**
+ * 韓文頁上導流到 Latype Practice 的卡片；其他語言的頁面不放（回傳空字串）
+ * @param {{ htmlPath: string }} opts
+ */
+export function renderPracticePromo({ htmlPath }) {
+  const { ui, page } = parsePagePath(htmlPath);
+  if (currentTool(page)?.lang.id !== PRACTICE.lang) return "";
+  const t = PROMO[ui];
+  return `<a class="practice-promo" href="${localize(PRACTICE.path, ui)}">
+          <span class="practice-promo-tag">Latype Practice</span>
+          <span class="practice-promo-title">${esc(t.title)}</span>
+          <span class="practice-promo-text">${esc(t.text)}</span>
+          <span class="practice-promo-go">${esc(t.go)}</span>
+        </a>`;
 }
 
 /** Vite 外掛：把 HTML 裡的導覽標記換成實際的標記 */
@@ -255,6 +310,7 @@ export function siteNav() {
         return html
           .replace("<!--site-header-->", renderHeader(opts))
           .replace("<!--direction-switch-->", renderDirectionSwitch(opts))
+          .replace("<!--practice-promo-->", renderPracticePromo(opts))
           .replace("<!--tool-index-->", renderToolIndex(opts));
       },
     },

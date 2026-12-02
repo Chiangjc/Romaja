@@ -1,6 +1,25 @@
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { siteNav } from "../site-nav/index.mjs";
+import { cardHtml, type LessonSummary } from "./src/video/cards";
+
+// Latype Practice 選單：建置時就把 public/lessons/index.json 的卡片寫進 <!--lesson-list-->，
+// 搜尋引擎不跑 JavaScript 也看得到有哪些影片
+function lessonList(): Plugin {
+  return {
+    name: "latype-lesson-list",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, ctx) {
+        if (!html.includes("<!--lesson-list-->")) return html;
+        const lessons = JSON.parse(readFileSync(resolve(__dirname, "public/lessons/index.json"), "utf8")) as LessonSummary[];
+        const ui = ctx.path.startsWith("/en/") ? "en" : "zh";
+        return html.replace("<!--lesson-list-->", lessons.map((l) => cardHtml(ui, l)).join("\n"));
+      },
+    },
+  };
+}
 
 // 每一頁右下角的回饋按鈕：把 src/feedback.ts 插進所有頁面。
 // 開發時沒有 Worker，/api/feedback 由這裡假裝收下，內容印在 dev server 的 log。
@@ -27,7 +46,7 @@ function feedback(): Plugin {
 
 export default defineConfig({
   // 頁首、⇄ 方向切換列、工具清單由 site-nav 產生
-  plugins: [siteNav(), feedback()],
+  plugins: [siteNav(), lessonList(), feedback()],
   server: {
     port: process.env.PORT ? Number(process.env.PORT) : 5173,
   },
@@ -50,6 +69,10 @@ export default defineConfig({
         enRomanizeZh: resolve(__dirname, "en/romanize/zh/index.html"),
         romanizeTh: resolve(__dirname, "romanize/th/index.html"),
         enRomanizeTh: resolve(__dirname, "en/romanize/th/index.html"),
+        practice: resolve(__dirname, "practice/index.html"),
+        enPractice: resolve(__dirname, "en/practice/index.html"),
+        practiceLesson: resolve(__dirname, "practice/lesson/index.html"),
+        enPracticeLesson: resolve(__dirname, "en/practice/lesson/index.html"),
       },
     },
   },
