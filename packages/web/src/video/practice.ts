@@ -138,6 +138,7 @@ function start(lesson: Lesson) {
   const checkBtn = $<HTMLButtonElement>("#check");
   const hintBtn = $<HTMLButtonElement>("#hint");
   const overlay = $<HTMLButtonElement>("#video-overlay");
+  const subcover = $<HTMLDivElement>("#subcover");
   const speed = $<HTMLSelectElement>("#speed");
   speed.value = String(prefs.rate);
 
@@ -260,6 +261,8 @@ function start(lesson: Lesson) {
       b.setAttribute("aria-checked", String(b.dataset.input === prefs.input));
     });
     kbdMap.hidden = prefs.input !== "dubeolsik";
+    // 很多綜藝、電台影片把字幕燒在畫面上：聽寫時遮住下方，對完答案再打開
+    subcover.hidden = prefs.mode !== "dictation" || !!result;
     renderPrompt();
     renderResult();
     checkBtn.textContent = result ? T.next : T.check;

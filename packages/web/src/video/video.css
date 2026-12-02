@@ -19,6 +19,27 @@
   border: 0;
 }
 
+/* 聽寫時遮住燒在畫面下方的字幕 */
+.video-subcover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 27%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+  background: linear-gradient(to bottom, rgba(12, 14, 18, 0.9), #0c0e12 35%);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.video-subcover[hidden] {
+  display: none;
+}
+
 /* 蓋在影片上：點影片＝重播這一句，也擋掉 iframe 搶走鍵盤焦點 */
 .video-overlay {
   position: absolute;

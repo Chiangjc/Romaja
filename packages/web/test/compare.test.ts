@@ -68,13 +68,19 @@ describe("spelling", () => {
     expect(spelling("아 이게 1등!")).toMatch(/1deung!$/);
   });
 
-  it("every word of the sample lesson can be typed back from its spelling", async () => {
+  it("every word of every lesson can be typed back from its spelling", async () => {
     const { readFile } = await import("node:fs/promises");
-    const lesson = JSON.parse(await readFile(new URL("../public/lessons/wendy-youngstreet-jin-qna.json", import.meta.url), "utf8"));
-    for (const s of lesson.sentences) {
-      for (const run of (s.ko as string).match(/[가-힣]+/g) ?? []) {
-        const typed = spelling(run);
-        expect(firstCandidate(typed), `${run} ← ${typed}`).toBe(run);
+    const dir = new URL("../public/lessons/", import.meta.url);
+    const index = JSON.parse(await readFile(new URL("index.json", dir), "utf8")) as { id: string; lines: number }[];
+    for (const entry of index) {
+      const lesson = JSON.parse(await readFile(new URL(`${entry.id}.json`, dir), "utf8"));
+      expect(lesson.sentences.length, entry.id).toBe(entry.lines);
+      for (const s of lesson.sentences) {
+        expect(s.e, `${entry.id} ${s.s}`).toBeGreaterThan(s.s);
+        for (const run of (s.ko as string).match(/[가-힣]+/g) ?? []) {
+          const typed = spelling(run);
+          expect(firstCandidate(typed), `${entry.id}: ${run} ← ${typed}`).toBe(run);
+        }
       }
     }
   });
