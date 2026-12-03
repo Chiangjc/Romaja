@@ -47,6 +47,15 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9
 
+  packages/engine-vi:
+    devDependencies:
+      typescript:
+        specifier: ^5.6.0
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.0
+        version: 2.1.9
+
   packages/input-state:
     dependencies:
       '@romanization/engine':
@@ -115,6 +124,9 @@ importers:
       '@romanization/engine-ja':
         specifier: workspace:*
         version: link:../engine-ja
+      '@romanization/engine-vi':
+        specifier: workspace:*
+        version: link:../engine-vi
       '@romanization/input-state':
         specifier: workspace:*
         version: link:../input-state

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Vietnamese Keyboard Online – Type Vietnamese with Telex</title>
+    <meta name="description" content="Type Vietnamese tones and letters (ă â đ ê ô ơ ư) on an English keyboard with Telex. No install, no login, and what you type never leaves your browser. Works on phones too." />
+    <link rel="canonical" href="https://latype.com/en/vi/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://latype.com/vi/" />
+    <link rel="alternate" hreflang="en" href="https://latype.com/en/vi/" />
+    <link rel="alternate" hreflang="x-default" href="https://latype.com/vi/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vietnamese Telex Keyboard" />
+    <meta property="og:title" content="Vietnamese Keyboard Online – Type Vietnamese with Telex" />
+    <meta property="og:description" content="Type Vietnamese tones and letters (ă â đ ê ô ơ ư) on an English keyboard with Telex. No install, no login, and what you type never leaves your browser. Works on phones too." />
+    <meta property="og:url" content="https://latype.com/en/vi/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <link rel="stylesheet" href="../../src/style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to download or install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It's a web page: open it and type. You don't need to add a Vietnamese keyboard to your system."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between Telex and VNI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both are common in Vietnam. Telex marks tones with letters (s, f, r, x, j); VNI uses the number keys 1–5. Telex keeps your hands on the letters and is easier on a phone, and it's what most Vietnamese people use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which vowel gets the tone mark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's placed for you: a vowel with a hat or horn comes first (việt, người); with a final consonant it goes on the last vowel (toán); two vowels at the end of a word put it on the first (hòa, mùa). This is the traditional placement most people use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tap the box to bring up your keyboard and type. Turning off autocorrect helps, or your phone may “fix” spellings like vieejt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. You can add this page to your phone's home screen from your browser's menu, and it'll open with a tap, just like an app."
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <!--site-header-->
+
+    <div class="page">
+      <main>
+        <div class="page-intro">
+          <h1>Type Vietnamese with Telex</h1>
+          <p class="lede">Telex is how most Vietnamese people type: double a letter to add a hat, then end the word with a letter for the tone, all on an English keyboard.</p>
+          <!--direction-switch-->
+        </div>
+
+        <div class="tool-card">
+          <div class="editor-wrap">
+            <div
+              id="editor"
+              class="editor"
+              tabindex="0"
+              contenteditable="true"
+              inputmode="text"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              autocomplete="off"
+              role="textbox"
+              aria-multiline="true"
+              lang="vi"
+              aria-label="Telex input"
+              data-placeholder="xin chaof Vieejt Nam"
+            ></div>
+          </div>
+          <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
+
+          <p class="spelling-note">
+            <strong>Tone key goes at the end:</strong>
+            <span class="example-pair"><span class="ok">vieejt</span></span>
+          </p>
+
+          <div class="actions">
+            <button id="copy" type="button">Copy</button>
+            <button id="clear" type="button">Clear</button>
+          </div>
+
+          <div class="examples">
+            <p class="examples-label">Try:</p>
+            <ul class="example-list">
+              <li><button type="button" data-example="xin chaof">xin chaof</button></li>
+              <li><button type="button" data-example="camr own">camr own</button></li>
+              <li><button type="button" data-example="tooi teen laf">tooi teen laf</button></li>
+              <li><button type="button" data-example="Vieejt Nam">Vieejt Nam</button></li>
+              <li><button type="button" data-example="dduwowcj">dduwowcj</button></li>
+              <li><button type="button" data-example="nguwowif">nguwowif</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>Type the spelling and add the tone key at the end: <code>vieejt</code> gives “<span lang="vi">việt</span>”. The tone mark lands on the right vowel automatically.</li>
+            <li><strong>Special letters</strong>: double a vowel for a hat (<code>aa</code> → <span lang="vi">â</span>, <code>ee</code> → <span lang="vi">ê</span>, <code>oo</code> → <span lang="vi">ô</span>), add <code>w</code> for a breve or horn (<code>aw</code> → <span lang="vi">ă</span>, <code>ow</code> → <span lang="vi">ơ</span>, <code>uw</code> → <span lang="vi">ư</span>), and <code>dd</code> → <span lang="vi">đ</span>.</li>
+            <li><strong>Tones</strong>: <code>s</code> acute, <code>f</code> grave, <code>r</code> hook, <code>x</code> tilde, <code>j</code> dot below, <code>z</code> removes the tone. Typed the wrong one? Just add another tone key.</li>
+            <li>Need the plain letter, say for an English word? Press the same key twice to cancel: <code>ass</code> → as, <code>aaa</code> → aa.</li>
+            <li>Space or punctuation finishes the word. Until then, <code>Backspace</code> removes one key at a time and the marks are recalculated.</li>
+          </ol>
+        </section>
+
+        <details class="section rom-details">
+          <summary>Telex chart</summary>
+          <div class="telex-tables">
+            <table class="telex-table">
+              <caption>Letters</caption>
+              <thead><tr><th>Keys</th><th>Result</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>aa</code></td><td><span lang="vi">â</span></td><td><code>caan</code> → <span lang="vi">cân</span></td></tr>
+                <tr><td><code>aw</code></td><td><span lang="vi">ă</span></td><td><code>awn</code> → <span lang="vi">ăn</span></td></tr>
+                <tr><td><code>ee</code></td><td><span lang="vi">ê</span></td><td><code>ddeem</code> → <span lang="vi">đêm</span></td></tr>
+                <tr><td><code>oo</code></td><td><span lang="vi">ô</span></td><td><code>tooi</code> → <span lang="vi">tôi</span></td></tr>
+                <tr><td><code>ow</code></td><td><span lang="vi">ơ</span></td><td><code>own</code> → <span lang="vi">ơn</span></td></tr>
+                <tr><td><code>uw / w</code></td><td><span lang="vi">ư</span></td><td><code>nhuw</code> → <span lang="vi">như</span></td></tr>
+                <tr><td><code>dd</code></td><td><span lang="vi">đ</span></td><td><code>ddi</code> → <span lang="vi">đi</span></td></tr>
+              </tbody>
+            </table>
+            <table class="telex-table">
+              <caption>Tones</caption>
+              <thead><tr><th>Keys</th><th>Result</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>s</code></td><td>acute <span lang="vi">á</span></td><td><code>cas</code> → <span lang="vi">cá</span></td></tr>
+                <tr><td><code>f</code></td><td>grave <span lang="vi">à</span></td><td><code>laf</code> → <span lang="vi">là</span></td></tr>
+                <tr><td><code>r</code></td><td>hook <span lang="vi">ả</span></td><td><code>car</code> → <span lang="vi">cả</span></td></tr>
+                <tr><td><code>x</code></td><td>tilde <span lang="vi">ã</span></td><td><code>ngax</code> → <span lang="vi">ngã</span></td></tr>
+                <tr><td><code>j</code></td><td>dot below <span lang="vi">ạ</span></td><td><code>hocj</code> → <span lang="vi">học</span></td></tr>
+                <tr><td><code>z</code></td><td>remove tone a</td><td><code>asz</code> → a</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <section class="section faq">
+          <h2>FAQ</h2>
+
+          <div class="faq-item">
+            <h3>Do I need to download or install anything?</h3>
+            <p>No. It's a web page: open it and type. You don't need to add a Vietnamese keyboard to your system.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What's the difference between Telex and VNI?</h3>
+            <p>Both are common in Vietnam. Telex marks tones with letters (s, f, r, x, j); VNI uses the number keys 1–5. Telex keeps your hands on the letters and is easier on a phone, and it's what most Vietnamese people use.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Which vowel gets the tone mark?</h3>
+            <p>It's placed for you: a vowel with a hat or horn comes first (<span lang="vi">việt</span>, <span lang="vi">người</span>); with a final consonant it goes on the last vowel (<span lang="vi">toán</span>); two vowels at the end of a word put it on the first (<span lang="vi">hòa</span>, <span lang="vi">mùa</span>). This is the traditional placement most people use.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Does it work on a phone?</h3>
+            <p>Yes. Tap the box to bring up your keyboard and type. Turning off autocorrect helps, or your phone may “fix” spellings like vieejt.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Is there an app?</h3>
+            <p>Not yet. You can add this page to your phone's home screen from your browser's menu, and it'll open with a tap, just like an app.</p>
+          </div>
+        </section>
+
+        <section class="section about">
+          <h2>Why I built this</h2>
+          <p>Vietnamese uses the Latin alphabet, but its tones and letters like <span lang="vi">ă</span>, <span lang="vi">â</span>, <span lang="vi">đ</span>, <span lang="vi">ê</span>, <span lang="vi">ô</span>, <span lang="vi">ơ</span> and <span lang="vi">ư</span> aren't on a regular keyboard. Learners often just want to type a few words without adding a whole keyboard to their system. Telex rules are fixed, so no dictionary is needed and the page works the moment it opens.</p>
+        </section>
+
+        <!--tool-index-->
+      </main>
+
+      <footer>
+        <ul class="badges" aria-hidden="true">
+          <li>Client-side</li>
+          <li>No install</li>
+          <li>No login</li>
+        </ul>
+        <p>This tool is still under active development. <a href="/en/privacy/">Privacy Policy</a></p>
+        <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+      </footer>
+    </div>
+    <script type="module" src="../../src/main-vi.ts"></script>
+  </body>
+</html>

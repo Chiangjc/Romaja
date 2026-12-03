@@ -13,6 +13,7 @@
     "@romanization/engine": "workspace:*",
     "@romanization/input-state": "workspace:*",
     "@romanization/engine-ja": "workspace:*",
+    "@romanization/engine-vi": "workspace:*",
     "@romanization/engine-dubeolsik": "workspace:*",
     "@romanization/romanize-zh": "workspace:*",
     "@romanization/romanize-ja": "workspace:*",

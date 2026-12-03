@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>越南文轉 Telex｜看到越南文就知道怎麼打</title>
+    <meta
+      name="description"
+      content="把越南文轉成 Telex 按鍵，每個聲調、符號要按哪個鍵一目了然，也可以去掉聲調轉成純英文字母。整段貼上就能轉，免安裝、免登入，內容不會離開你的瀏覽器。"
+    />
+    <link rel="canonical" href="https://latype.com/romanize/vi/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://latype.com/romanize/vi/" />
+    <link rel="alternate" hreflang="en" href="https://latype.com/en/romanize/vi/" />
+    <link rel="alternate" hreflang="x-default" href="https://latype.com/romanize/vi/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="latype" />
+    <meta property="og:title" content="越南文轉 Telex｜看到越南文就知道怎麼打" />
+    <meta
+      property="og:description"
+      content="把越南文轉成 Telex 按鍵，每個聲調、符號要按哪個鍵一目了然，也可以去掉聲調轉成純英文字母。整段貼上就能轉，免安裝、免登入，內容不會離開你的瀏覽器。"
+    />
+    <meta property="og:url" content="https://latype.com/romanize/vi/" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "聲調鍵為什麼放在母音後面？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Telex 的聲調鍵在一個詞裡任何位置打都可以，輸入法會自動標到對的母音上。這裡統一放在最後一個母音後面，例如 vieejt；打成 vieetj 也會得到 việt。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "hoà 跟 hòa 哪個對？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "兩種都對，只是聲調標的位置不同。轉成 Telex 都是 hoaf，打回去會是舊式的 hòa，越南的出版品兩種寫法都看得到。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "「去掉聲調」有什麼用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "越南人在網址、電子郵件、檔名，或手邊沒有越南文鍵盤時，常常直接寫沒有聲調的字母，例如 Ha Noi、Da Nang。đ 會轉成 d。"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!--site-header-->
+
+    <div class="page">
+      <main>
+        <div class="page-intro">
+          <h1>越南文轉 Telex</h1>
+          <p class="lede">貼上越南文，轉成 Telex 要按的鍵，照著打就能打出一樣的字。也可以去掉聲調，只留英文字母。</p>
+          <!--direction-switch-->
+        </div>
+
+        <div class="tool-card">
+          <div class="mode-switch" role="group" aria-label="輸出">
+            <button type="button" data-mode="telex" class="mode-btn active" aria-pressed="true">Telex 按鍵</button>
+            <button type="button" data-mode="plain" class="mode-btn" aria-pressed="false">去掉聲調</button>
+          </div>
+
+          <div class="editor-wrap">
+            <textarea
+              id="rz-input"
+              class="rz-input"
+              lang="vi"
+              aria-label="越南文輸入"
+              placeholder="Xin chào, tôi là người Việt Nam"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div class="rz-options">
+            <label><input type="checkbox" id="opt-interlinear" /> 逐行對照</label>
+          </div>
+
+          <div id="rz-output" class="rz-output empty" aria-live="polite" data-placeholder="Xin chaof, tooi laf nguwowif Vieejt Nam"></div>
+
+          <div class="actions">
+            <button id="copy" type="button">複製</button>
+            <button id="clear" type="button">清空</button>
+          </div>
+
+          <div class="examples">
+            <p class="examples-label">試試看：</p>
+            <ul class="example-list">
+              <li><button type="button" data-example="Cảm ơn bạn rất nhiều" lang="vi">Cảm ơn bạn rất nhiều</button></li>
+              <li><button type="button" data-example="Tôi yêu Việt Nam" lang="vi">Tôi yêu Việt Nam</button></li>
+              <li><button type="button" data-example="Hôm nay trời đẹp quá" lang="vi">Hôm nay trời đẹp quá</button></li>
+              <li><button type="button" data-example="Chúc mừng năm mới" lang="vi">Chúc mừng năm mới</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>Telex 怎麼表示聲調和符號</h2>
+          <p>越南文的字母上可能同時有符號（帽子、短音符、鉤）和聲調。Telex 把符號打在母音後面，聲調用一個字母放在詞的母音後面：</p>
+          <table class="rz-compare">
+            <thead>
+              <tr><th>越南文</th><th>Telex</th><th>說明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="vi">việt</td><td><code>vieejt</code></td><td>ee → ê，j 是重聲</td></tr>
+              <tr><td lang="vi">người</td><td><code>nguwowif</code></td><td>uw ow → ươ，f 是玄聲</td></tr>
+              <tr><td lang="vi">được</td><td><code>dduwowjc</code></td><td>dd → đ</td></tr>
+              <tr><td lang="vi">Nẵng</td><td><code>Nawxng</code></td><td>aw → ă，x 是跌聲</td></tr>
+              <tr><td lang="vi">chào</td><td><code>chaof</code></td><td>f 是玄聲</td></tr>
+              <tr><td lang="vi">phở</td><td><code>phowr</code></td><td>ow → ơ，r 是問聲</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>怎麼用</h2>
+          <ol class="steps">
+            <li>把越南文貼進上面的框框，Telex 按鍵會即時出現在下面。</li>
+            <li>到 <a href="/vi/">Telex 打字頁</a>照著打，就會打出一樣的越南文。</li>
+            <li>切到「去掉聲調」，會轉成沒有符號的英文字母（<code>Việt Nam</code> → <code>Viet Nam</code>），可以用在網址、檔名、帳號。</li>
+          </ol>
+        </section>
+
+        <section class="section faq">
+          <h2>常見問題</h2>
+
+          <div class="faq-item">
+            <h3>聲調鍵為什麼放在母音後面？</h3>
+            <p>Telex 的聲調鍵在一個詞裡任何位置打都可以，輸入法會自動標到對的母音上。這裡統一放在最後一個母音後面，例如 <code>vieejt</code>；打成 <code>vieetj</code> 也會得到 việt。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>hoà 跟 hòa 哪個對？</h3>
+            <p>兩種都對，只是聲調標的位置不同。轉成 Telex 都是 <code>hoaf</code>，打回去會是舊式的 hòa，越南的出版品兩種寫法都看得到。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>「去掉聲調」有什麼用？</h3>
+            <p>越南人在網址、電子郵件、檔名，或手邊沒有越南文鍵盤時，常常直接寫沒有聲調的字母，例如 Ha Noi、Da Nang。đ 會轉成 d。</p>
+          </div>
+        </section>
+
+        <!--tool-index-->
+      </main>
+
+      <footer>
+        <ul class="badges" aria-hidden="true">
+          <li>純前端</li>
+          <li>免安裝</li>
+          <li>免登入</li>
+        </ul>
+        <p>此工具仍在開發中，功能會持續調整。 <a href="/privacy/">隱私權政策</a></p>
+        <p>有建議或發現問題？<a href="mailto:contact@latype.com?subject=latype%20%E5%9B%9E%E9%A5%8B">寄信給我</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main-romanize-vi.ts"></script>
+  </body>
+</html>

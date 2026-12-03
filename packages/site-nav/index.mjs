@@ -75,6 +75,25 @@ export const LANGUAGES = [
     },
   },
   {
+    id: "vi",
+    name: { zh: "越南文", en: "Vietnamese" },
+    roman: { zh: "Telex", en: "Telex" },
+    type: [
+      {
+        path: "/vi/",
+        label: { zh: "Telex", en: "Telex" },
+        title: { zh: "用 Telex 打越南文", en: "Type Vietnamese with Telex" },
+        sample: ["vieejt", "việt"],
+      },
+    ],
+    // 越南文本身就是拉丁字母，反方向是「看到越南文，查要按哪些 Telex 鍵」
+    romanize: {
+      path: "/romanize/vi/",
+      title: { zh: "越南文轉 Telex", en: "Vietnamese to Telex" },
+      sample: ["việt", "vieejt"],
+    },
+  },
+  {
     id: "th",
     name: { zh: "泰文", en: "Thai" },
     roman: { zh: "羅馬拼音", en: "Romanization" },
@@ -100,8 +119,8 @@ export const PRACTICE = {
 /** 一個語言的所有工具，攤平成 { kind, path, title, sample } */
 function toolsOf(lang) {
   return [
-    ...lang.type.map((t) => ({ kind: /** @type {Kind} */ ("type"), ...t })),
-    { kind: /** @type {Kind} */ ("romanize"), ...lang.romanize },
+    ...lang.type.map((t) => ({ kind: /** @type {Kind} */ ("type"), lang: lang.id, ...t })),
+    ...(lang.romanize ? [{ kind: /** @type {Kind} */ ("romanize"), lang: lang.id, ...lang.romanize }] : []),
   ];
 }
 
@@ -206,6 +225,15 @@ export function renderDirectionSwitch({ htmlPath }) {
       left = `<span class="dir-side dir-from dir-choices">${choices.join("")}</span>`;
     }
     right = `<span class="dir-side">${esc(name)}</span>`;
+    if (!lang.romanize) {
+      // 沒有反方向的語言：只標輸入 → 輸出，不放 ⇄
+      const label = ui === "en" ? "Direction" : "轉換方向";
+      return `<nav class="direction-switch" aria-label="${label}">
+          ${left}
+          <span class="dir-arrow" aria-hidden="true">→</span>
+          ${right}
+        </nav>`;
+    }
     swapHref = localize(lang.romanize.path, ui);
     swapLabel = ui === "en" ? `Switch to ${name} → ${roman.toLowerCase()}` : `切換成${name}轉${roman}`;
   } else {
@@ -243,7 +271,7 @@ export function renderToolIndex({ htmlPath }) {
         return `            <li>
               <a class="lang-card" href="${esc(localize(t.path, ui))}"${attr}>
                 <span class="lang-card-name">${esc(t.title[ui])}</span>
-                <span class="lang-card-sample"><span class="lang-card-src">${esc(t.sample[0])}</span> → ${esc(t.sample[1])}</span>
+                <span class="lang-card-sample"><span class="lang-card-src"${t.kind === "romanize" ? ` lang="${t.lang}"` : ""}>${esc(t.sample[0])}</span> → <span${t.kind === "type" ? ` lang="${t.lang}"` : ""}>${esc(t.sample[1])}</span></span>
               </a>
             </li>`;
       });

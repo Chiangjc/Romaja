@@ -65,9 +65,9 @@ describe("renderDirectionSwitch", () => {
 });
 
 describe("renderToolIndex", () => {
-  it("列出全部七個工具加上練習，目前這頁標成 aria-current", () => {
+  it("列出全部八個工具加上練習，目前這頁標成 aria-current", () => {
     const html = renderToolIndex({ htmlPath: "/en/romanize/zh/index.html" });
-    expect(html.match(/class="lang-card"/g)).toHaveLength(8);
+    expect(html.match(/class="lang-card"/g)).toHaveLength(10);
     expect(html).toContain("All tools");
     expect(html).toContain('href="/en/dubeolsik/"');
     expect(html).toContain('href="/en/romanize/zh/" aria-current="page"');
@@ -77,11 +77,29 @@ describe("renderToolIndex", () => {
     const html = renderToolIndex({ htmlPath: "/index.html" });
     const [, typing, converting] = html.split('<h3 class="tool-group-title">');
     expect(typing).toMatch(/^用英文鍵盤打外文/);
-    expect(typing.match(/class="lang-card"/g)).toHaveLength(3);
+    expect(typing.match(/class="lang-card"/g)).toHaveLength(4);
     expect(typing).toContain('href="/dubeolsik/"');
+    expect(typing).toContain('href="/vi/"');
     expect(converting).toMatch(/^外文轉羅馬拼音/);
-    expect(converting.match(/class="lang-card"/g)).toHaveLength(4);
+    expect(converting.match(/class="lang-card"/g)).toHaveLength(5);
     expect(converting).toContain('href="/romanize/th/"');
+  });
+});
+
+describe("越南文", () => {
+  it("頁首有越南文分頁，轉換頁連到越南文轉 Telex、打字頁連到 Telex 打字", () => {
+    expect(renderHeader({ htmlPath: "/romanize/index.html" })).toContain('<a href="/romanize/vi/">越南文</a>');
+    expect(renderHeader({ htmlPath: "/index.html" })).toContain('<a href="/vi/">越南文</a>');
+    expect(renderHeader({ htmlPath: "/en/vi/index.html" })).toContain('<a href="/en/vi/" aria-current="page">Vietnamese</a>');
+  });
+
+  it("方向列有 ⇄，兩頁互連", () => {
+    const type = renderDirectionSwitch({ htmlPath: "/vi/index.html" });
+    expect(type).toContain('class="dir-swap" href="/romanize/vi/"');
+    const back = renderDirectionSwitch({ htmlPath: "/en/romanize/vi/index.html" });
+    expect(back).toContain('class="dir-swap" href="/en/vi/"');
+    expect(back).toContain("Vietnamese");
+    expect(back).toContain("Telex");
   });
 });
 

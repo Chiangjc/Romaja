@@ -38,6 +38,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/ja/" />
   </url>
   <url>
+    <loc>https://latype.com/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/vi/" />
+  </url>
+  <url>
+    <loc>https://latype.com/en/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/vi/" />
+  </url>
+  <url>
     <loc>https://latype.com/romanize/</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/romanize/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/romanize/" />
@@ -108,5 +120,17 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/practice/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/practice/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/practice/" />
+  </url>
+  <url>
+    <loc>https://latype.com/romanize/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/romanize/vi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/romanize/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/romanize/vi/" />
+  </url>
+  <url>
+    <loc>https://latype.com/en/romanize/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/romanize/vi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/romanize/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/romanize/vi/" />
   </url>
 </urlset>

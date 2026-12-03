@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>越南文線上鍵盤｜Telex 輸入法，用英文鍵盤打越南文</title>
+    <meta name="description" content="越南文線上鍵盤，用 Telex 打法在英文鍵盤上打出越南文的聲調和字母（ă â đ ê ô ơ ư）。免安裝、免登入，輸入的內容不會離開你的瀏覽器，手機也能用。" />
+    <link rel="canonical" href="https://latype.com/vi/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://latype.com/vi/" />
+    <link rel="alternate" hreflang="en" href="https://latype.com/en/vi/" />
+    <link rel="alternate" hreflang="x-default" href="https://latype.com/vi/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="越南文 Telex 輸入法" />
+    <meta property="og:title" content="越南文線上鍵盤｜Telex 輸入法，用英文鍵盤打越南文" />
+    <meta property="og:description" content="越南文線上鍵盤，用 Telex 打法在英文鍵盤上打出越南文的聲調和字母（ă â đ ê ô ơ ư）。免安裝、免登入，輸入的內容不會離開你的瀏覽器，手機也能用。" />
+    <meta property="og:url" content="https://latype.com/vi/" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <link rel="stylesheet" href="../src/style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "越南文鍵盤需要下載或安裝嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不用。這是網頁版工具，打開就能打字，不用在系統裡加越南文鍵盤。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Telex 和 VNI 有什麼不同？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "兩種都是越南常見的打法。Telex 用字母標聲調（s、f、r、x、j），VNI 用數字（1～5）。Telex 不用伸手去按數字列，手機上也比較好打，越南人用得最多，所以這裡用 Telex。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "聲調標在哪個母音上？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "會自動判斷：有帽子或鉤的母音優先（việt、người），後面有子音就標在最後一個母音（toán），兩個母音結尾標在第一個（hòa、mùa）。用的是越南最常見的舊式標法。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "手機上可以用嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。點一下輸入框叫出手機鍵盤直接打。建議先把手機鍵盤的自動修正關掉，不然鍵盤可能會把 vieejt 這種拼法自動改掉。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "有 app 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "目前沒有獨立 app，但可以用瀏覽器的「加入主畫面」功能，把這個網頁加到手機桌面，圖示點下去就直接打開，用起來跟 app 差不多。"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <!--site-header-->
+
+    <div class="page">
+      <main>
+        <div class="page-intro">
+          <h1>用 Telex 打越南文</h1>
+          <p class="lede">Telex 是越南人最常用的打法：字母打兩次加帽子，最後補一個英文字母標聲調，全部用英文鍵盤就能打。</p>
+          <!--direction-switch-->
+        </div>
+
+        <div class="tool-card">
+          <div class="editor-wrap">
+            <div
+              id="editor"
+              class="editor"
+              tabindex="0"
+              contenteditable="true"
+              inputmode="text"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              autocomplete="off"
+              role="textbox"
+              aria-multiline="true"
+              lang="vi"
+              aria-label="Telex 輸入"
+              data-placeholder="xin chaof Vieejt Nam"
+            ></div>
+          </div>
+          <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
+
+          <p class="spelling-note">
+            <strong>聲調鍵打在字的最後：</strong>
+            <span class="example-pair"><span class="ok">vieejt</span></span>
+          </p>
+
+          <div class="actions">
+            <button id="copy" type="button">複製</button>
+            <button id="clear" type="button">清空</button>
+          </div>
+
+          <div class="examples">
+            <p class="examples-label">試試看：</p>
+            <ul class="example-list">
+              <li><button type="button" data-example="xin chaof">xin chaof</button></li>
+              <li><button type="button" data-example="camr own">camr own</button></li>
+              <li><button type="button" data-example="tooi teen laf">tooi teen laf</button></li>
+              <li><button type="button" data-example="Vieejt Nam">Vieejt Nam</button></li>
+              <li><button type="button" data-example="dduwowcj">dduwowcj</button></li>
+              <li><button type="button" data-example="nguwowif">nguwowif</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>怎麼打</h2>
+          <ol class="steps">
+            <li>照拼法打字母，聲調鍵最後再補，例如 <code>vieejt</code> 打出「<span lang="vi">việt</span>」。聲調會自動標在對的母音上，不用自己找位置。</li>
+            <li><strong>特殊字母</strong>：母音打兩次加帽子（<code>aa</code> → <span lang="vi">â</span>、<code>ee</code> → <span lang="vi">ê</span>、<code>oo</code> → <span lang="vi">ô</span>），後面補 <code>w</code> 加短音符或鉤（<code>aw</code> → <span lang="vi">ă</span>、<code>ow</code> → <span lang="vi">ơ</span>、<code>uw</code> → <span lang="vi">ư</span>），<code>dd</code> → <span lang="vi">đ</span>。</li>
+            <li><strong>聲調</strong>：<code>s</code> 銳聲、<code>f</code> 玄聲、<code>r</code> 問聲、<code>x</code> 跌聲、<code>j</code> 重聲，<code>z</code> 去掉聲調。打錯了再補另一個聲調鍵就會換掉。</li>
+            <li>要打出字母本身（例如英文單字），同一個鍵連打兩次就會取消：<code>ass</code> → as、<code>aaa</code> → aa。</li>
+            <li>按空白鍵或標點確定這個詞；還沒確定之前，<code>Backspace</code> 一次刪一個按鍵，聲調和帽子會跟著重算。</li>
+          </ol>
+        </section>
+
+        <details class="section rom-details">
+          <summary>Telex 對照表</summary>
+          <div class="telex-tables">
+            <table class="telex-table">
+              <caption>字母</caption>
+              <thead><tr><th>按鍵</th><th>結果</th><th>例子</th></tr></thead>
+              <tbody>
+                <tr><td><code>aa</code></td><td><span lang="vi">â</span></td><td><code>caan</code> → <span lang="vi">cân</span></td></tr>
+                <tr><td><code>aw</code></td><td><span lang="vi">ă</span></td><td><code>awn</code> → <span lang="vi">ăn</span></td></tr>
+                <tr><td><code>ee</code></td><td><span lang="vi">ê</span></td><td><code>ddeem</code> → <span lang="vi">đêm</span></td></tr>
+                <tr><td><code>oo</code></td><td><span lang="vi">ô</span></td><td><code>tooi</code> → <span lang="vi">tôi</span></td></tr>
+                <tr><td><code>ow</code></td><td><span lang="vi">ơ</span></td><td><code>own</code> → <span lang="vi">ơn</span></td></tr>
+                <tr><td><code>uw / w</code></td><td><span lang="vi">ư</span></td><td><code>nhuw</code> → <span lang="vi">như</span></td></tr>
+                <tr><td><code>dd</code></td><td><span lang="vi">đ</span></td><td><code>ddi</code> → <span lang="vi">đi</span></td></tr>
+              </tbody>
+            </table>
+            <table class="telex-table">
+              <caption>聲調</caption>
+              <thead><tr><th>按鍵</th><th>結果</th><th>例子</th></tr></thead>
+              <tbody>
+                <tr><td><code>s</code></td><td>銳聲 <span lang="vi">á</span></td><td><code>cas</code> → <span lang="vi">cá</span></td></tr>
+                <tr><td><code>f</code></td><td>玄聲 <span lang="vi">à</span></td><td><code>laf</code> → <span lang="vi">là</span></td></tr>
+                <tr><td><code>r</code></td><td>問聲 <span lang="vi">ả</span></td><td><code>car</code> → <span lang="vi">cả</span></td></tr>
+                <tr><td><code>x</code></td><td>跌聲 <span lang="vi">ã</span></td><td><code>ngax</code> → <span lang="vi">ngã</span></td></tr>
+                <tr><td><code>j</code></td><td>重聲 <span lang="vi">ạ</span></td><td><code>hocj</code> → <span lang="vi">học</span></td></tr>
+                <tr><td><code>z</code></td><td>去掉聲調 a</td><td><code>asz</code> → a</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <section class="section faq">
+          <h2>常見問題</h2>
+
+          <div class="faq-item">
+            <h3>越南文鍵盤需要下載或安裝嗎？</h3>
+            <p>不用。這是網頁版工具，打開就能打字，不用在系統裡加越南文鍵盤。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Telex 和 VNI 有什麼不同？</h3>
+            <p>兩種都是越南常見的打法。Telex 用字母標聲調（s、f、r、x、j），VNI 用數字（1～5）。Telex 不用伸手去按數字列，手機上也比較好打，越南人用得最多，所以這裡用 Telex。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>聲調標在哪個母音上？</h3>
+            <p>會自動判斷：有帽子或鉤的母音優先（<span lang="vi">việt</span>、<span lang="vi">người</span>），後面有子音就標在最後一個母音（<span lang="vi">toán</span>），兩個母音結尾標在第一個（<span lang="vi">hòa</span>、<span lang="vi">mùa</span>）。用的是越南最常見的舊式標法。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>手機上可以用嗎？</h3>
+            <p>可以。點一下輸入框叫出手機鍵盤直接打。建議先把手機鍵盤的自動修正關掉，不然鍵盤可能會把 vieejt 這種拼法自動改掉。</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>有 app 嗎？</h3>
+            <p>目前沒有獨立 app，但可以用瀏覽器的「加入主畫面」功能，把這個網頁加到手機桌面，圖示點下去就直接打開，用起來跟 app 差不多。</p>
+          </div>
+        </section>
+
+        <section class="section about">
+          <h2>為什麼做這個工具</h2>
+          <p>越南文用的是拉丁字母，但聲調和 <span lang="vi">ă</span>、<span lang="vi">â</span>、<span lang="vi">đ</span>、<span lang="vi">ê</span>、<span lang="vi">ô</span>、<span lang="vi">ơ</span>、<span lang="vi">ư</span> 這些字母在一般鍵盤上打不出來。學越南文的人常常只是想打幾個字，不想為此在系統裡加一套鍵盤。Telex 規則完全固定，不需要詞典，網頁打開就能用。</p>
+        </section>
+
+        <!--tool-index-->
+      </main>
+
+      <footer>
+        <ul class="badges" aria-hidden="true">
+          <li>純前端</li>
+          <li>免安裝</li>
+          <li>免登入</li>
+        </ul>
+        <p>此工具仍在開發中，功能會持續調整。 <a href="/privacy/">隱私權政策</a></p>
+        <p>有建議或發現問題？<a href="mailto:contact@latype.com?subject=latype%20%E5%9B%9E%E9%A5%8B">寄信給我</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+      </footer>
+    </div>
+    <script type="module" src="../src/main-vi.ts"></script>
+  </body>
+</html>

@@ -825,8 +825,29 @@ footer p {
     gap: 0.35rem;
   }
 
+  /* 五個語言分頁在英文頁（…VIETNAMESE、THAI）的窄螢幕上還是放不下：分頁區可以左右滑，
+     其他東西不縮；目前這一頁的分頁由 src/header.ts 捲進畫面 */
+  .header-nav {
+    min-width: 0;
+  }
+
+  .site-name,
+  .header-practice,
+  .header-divider,
+  .lang-toggle {
+    flex: none;
+  }
+
   .tool-switch {
     gap: 0.5rem;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.3rem 0;
+  }
+
+  .tool-switch::-webkit-scrollbar {
+    display: none;
   }
 
   .tool-switch a {
@@ -1204,4 +1225,51 @@ html[lang="en"] .direction-switch {
   font-weight: 700;
   font-size: 0.88rem;
   color: var(--grid);
+}
+
+/* 沒有反方向的語言（越南文）：⇄ 換成不能點的箭頭 */
+.dir-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+}
+
+/* 越南文 Telex 對照表 */
+.telex-tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+.telex-table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.telex-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.4rem;
+}
+
+.telex-table th,
+.telex-table td {
+  text-align: left;
+  padding: 0.3rem 1rem 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.telex-table th {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+/* 越南文用拉丁字型：中文字型（PingFang、微軟正黑體）排越南文的雙重符號會錯位（ệ 變成 ệ） */
+:lang(vi) {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }

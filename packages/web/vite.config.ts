@@ -21,14 +21,17 @@ function lessonList(): Plugin {
   };
 }
 
-// 每一頁右下角的回饋按鈕：把 src/feedback.ts 插進所有頁面。
+// 每一頁右下角的回饋按鈕：把 src/feedback.ts 插進所有頁面（順便插 src/header.ts）。
 // 開發時沒有 Worker，/api/feedback 由這裡假裝收下，內容印在 dev server 的 log。
 function feedback(): Plugin {
   return {
     name: "latype-feedback",
     transformIndexHtml: {
       order: "pre",
-      handler: () => [{ tag: "script", attrs: { type: "module", src: "/src/feedback.ts" }, injectTo: "body" }],
+      handler: () => [
+        { tag: "script", attrs: { type: "module", src: "/src/feedback.ts" }, injectTo: "body" },
+        { tag: "script", attrs: { type: "module", src: "/src/header.ts" }, injectTo: "body" },
+      ],
     },
     configureServer(server) {
       server.middlewares.use("/api/feedback", (req, res) => {
@@ -59,6 +62,8 @@ export default defineConfig({
         enPrivacy: resolve(__dirname, "en/privacy/index.html"),
         ja: resolve(__dirname, "ja/index.html"),
         enJa: resolve(__dirname, "en/ja/index.html"),
+        vi: resolve(__dirname, "vi/index.html"),
+        enVi: resolve(__dirname, "en/vi/index.html"),
         dubeolsik: resolve(__dirname, "dubeolsik/index.html"),
         enDubeolsik: resolve(__dirname, "en/dubeolsik/index.html"),
         romanize: resolve(__dirname, "romanize/index.html"),
@@ -69,6 +74,8 @@ export default defineConfig({
         enRomanizeZh: resolve(__dirname, "en/romanize/zh/index.html"),
         romanizeTh: resolve(__dirname, "romanize/th/index.html"),
         enRomanizeTh: resolve(__dirname, "en/romanize/th/index.html"),
+        romanizeVi: resolve(__dirname, "romanize/vi/index.html"),
+        enRomanizeVi: resolve(__dirname, "en/romanize/vi/index.html"),
         practice: resolve(__dirname, "practice/index.html"),
         enPractice: resolve(__dirname, "en/practice/index.html"),
         practiceLesson: resolve(__dirname, "practice/lesson/index.html"),

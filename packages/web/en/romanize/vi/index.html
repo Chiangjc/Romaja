@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Vietnamese to Telex – See Which Keys to Type Any Vietnamese Word</title>
+    <meta
+      name="description"
+      content="Convert Vietnamese text to Telex keystrokes so you can see exactly which keys make each tone and accent, or strip the diacritics down to plain English letters. Paste whole paragraphs. Free, no login, your text stays in your browser."
+    />
+    <link rel="canonical" href="https://latype.com/en/romanize/vi/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://latype.com/romanize/vi/" />
+    <link rel="alternate" hreflang="en" href="https://latype.com/en/romanize/vi/" />
+    <link rel="alternate" hreflang="x-default" href="https://latype.com/romanize/vi/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="latype" />
+    <meta property="og:title" content="Vietnamese to Telex – See Which Keys to Type Any Vietnamese Word" />
+    <meta
+      property="og:description"
+      content="Convert Vietnamese text to Telex keystrokes so you can see exactly which keys make each tone and accent, or strip the diacritics down to plain English letters. Paste whole paragraphs. Free, no login, your text stays in your browser."
+    />
+    <meta property="og:url" content="https://latype.com/en/romanize/vi/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is the tone key after the vowels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Telex you can type the tone key anywhere in the word and it lands on the right vowel. This page always puts it after the last vowel, as in vieejt; vieetj gives việt too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it hoà or hòa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both are correct; they only differ in where the tone mark sits. Both become hoaf in Telex, which types back as the traditional hòa. You will see both in Vietnamese print."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is “No diacritics” for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vietnamese people often drop the tones and accents in URLs, email addresses, file names, or when no Vietnamese keyboard is at hand, as in Ha Noi or Da Nang. đ becomes d."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!--site-header-->
+
+    <div class="page">
+      <main>
+        <div class="page-intro">
+          <h1>Vietnamese to Telex</h1>
+          <p class="lede">Paste Vietnamese and see the Telex keys that type it. Or strip the tones and accents down to plain letters.</p>
+          <!--direction-switch-->
+        </div>
+
+        <div class="tool-card">
+          <div class="mode-switch" role="group" aria-label="Output">
+            <button type="button" data-mode="telex" class="mode-btn active" aria-pressed="true">Telex keys</button>
+            <button type="button" data-mode="plain" class="mode-btn" aria-pressed="false">No diacritics</button>
+          </div>
+
+          <div class="editor-wrap">
+            <textarea
+              id="rz-input"
+              class="rz-input"
+              lang="vi"
+              aria-label="Vietnamese input"
+              placeholder="Xin chào, tôi là người Việt Nam"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div class="rz-options">
+            <label><input type="checkbox" id="opt-interlinear" /> Line by line</label>
+          </div>
+
+          <div id="rz-output" class="rz-output empty" aria-live="polite" data-placeholder="Xin chaof, tooi laf nguwowif Vieejt Nam"></div>
+
+          <div class="actions">
+            <button id="copy" type="button">Copy</button>
+            <button id="clear" type="button">Clear</button>
+          </div>
+
+          <div class="examples">
+            <p class="examples-label">Try:</p>
+            <ul class="example-list">
+              <li><button type="button" data-example="Cảm ơn bạn rất nhiều" lang="vi">Cảm ơn bạn rất nhiều</button></li>
+              <li><button type="button" data-example="Tôi yêu Việt Nam" lang="vi">Tôi yêu Việt Nam</button></li>
+              <li><button type="button" data-example="Hôm nay trời đẹp quá" lang="vi">Hôm nay trời đẹp quá</button></li>
+              <li><button type="button" data-example="Chúc mừng năm mới" lang="vi">Chúc mừng năm mới</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>How Telex writes tones and accents</h2>
+          <p>A Vietnamese letter can carry an accent (circumflex, breve, horn) and a tone at the same time. Telex types the accent right after the vowel and the tone as one extra letter after the word's vowels:</p>
+          <table class="rz-compare">
+            <thead>
+              <tr><th>Vietnamese</th><th>Telex</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="vi">việt</td><td><code>vieejt</code></td><td>ee → ê, j is the heavy tone</td></tr>
+              <tr><td lang="vi">người</td><td><code>nguwowif</code></td><td>uw ow → ươ, f is the falling tone</td></tr>
+              <tr><td lang="vi">được</td><td><code>dduwowjc</code></td><td>dd → đ</td></tr>
+              <tr><td lang="vi">Nẵng</td><td><code>Nawxng</code></td><td>aw → ă, x is the tumbling tone</td></tr>
+              <tr><td lang="vi">chào</td><td><code>chaof</code></td><td>f is the falling tone</td></tr>
+              <tr><td lang="vi">phở</td><td><code>phowr</code></td><td>ow → ơ, r is the dipping tone</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>How to use it</h2>
+          <ol class="steps">
+            <li>Paste Vietnamese into the box above; the Telex keys appear below as you type.</li>
+            <li>Type those keys on the <a href="/en/vi/">Telex keyboard page</a> and you get the same Vietnamese back.</li>
+            <li>Switch to “No diacritics” for plain letters (<code>Việt Nam</code> → <code>Viet Nam</code>), handy for URLs, file names and usernames.</li>
+          </ol>
+        </section>
+
+        <section class="section faq">
+          <h2>FAQ</h2>
+
+          <div class="faq-item">
+            <h3>Why is the tone key after the vowels?</h3>
+            <p>In Telex you can type the tone key anywhere in the word and it lands on the right vowel. This page always puts it after the last vowel, as in <code>vieejt</code>; <code>vieetj</code> gives việt too.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Is it hoà or hòa?</h3>
+            <p>Both are correct; they only differ in where the tone mark sits. Both become <code>hoaf</code> in Telex, which types back as the traditional hòa. You will see both in Vietnamese print.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What is “No diacritics” for?</h3>
+            <p>Vietnamese people often drop the tones and accents in URLs, email addresses, file names, or when no Vietnamese keyboard is at hand, as in Ha Noi or Da Nang. đ becomes d.</p>
+          </div>
+        </section>
+
+        <!--tool-index-->
+      </main>
+
+      <footer>
+        <ul class="badges" aria-hidden="true">
+          <li>Client-side</li>
+          <li>No install</li>
+          <li>No login</li>
+        </ul>
+        <p>This tool is still in development and will keep changing. <a href="/en/privacy/">Privacy policy</a></p>
+        <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main-romanize-vi.ts"></script>
+  </body>
+</html>
