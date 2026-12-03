@@ -41,6 +41,22 @@
           },
           {
             "@type": "Question",
+            "name": "What does dubeolsik mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "두벌식 means \"two-set\": one set of keys for consonants and one for vowels. A final consonant reuses the same key as the starting consonant, and the keyboard works out which one you meant. The less common 세벌식 (\"three-set\") layout gives final consonants their own keys instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my last consonant jump to the next syllable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That's normal dubeolsik behaviour. A consonant typed after a vowel is held as a possible final; if a vowel comes next, it moves over to start a new syllable. gks is 한, but gksk is 하나. Keep typing and the word sorts itself out."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How is this different from the romanization keyboard?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -186,12 +202,142 @@
           </ol>
         </section>
 
+        <section class="section">
+          <h2>How syllables come together</h2>
+          <p>
+            Every Korean syllable is a consonant, then a vowel, then sometimes a final consonant. Type the letters in that order and the
+            keyboard stacks them into one block: <code>g</code> <code>k</code> <code>s</code> is ㅎ + ㅏ + ㄴ, which becomes 한.
+          </p>
+          <p>
+            You never mark where a syllable ends. If a vowel comes after what looked like a final consonant, that consonant moves to start
+            the next syllable: <code>gks</code> gives 한, and adding <code>k</code> turns it into 하나. A syllable that starts with a vowel
+            sound begins with the silent ㅇ (<code>d</code>), so 아 is <code>dk</code>, not just <code>k</code>.
+          </p>
+          <p>
+            Consonants sit on the left half of the keyboard and vowels on the right, so most words alternate between your two hands.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Compound vowels and double finals</h2>
+          <p>
+            Seven compound vowels and eleven double final consonants have no key of their own. Type their two parts one after the other
+            and they merge. ㅒ and ㅖ do have keys, but only with Shift.
+          </p>
+          <div class="table-scroll">
+            <table class="rz-compare kbd-table">
+              <thead>
+                <tr><th>Vowel</th><th>Keys</th><th>Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ㅘ (ㅗ+ㅏ)</td><td>h k</td><td>과자 rhkwk</td></tr>
+                <tr><td>ㅙ (ㅗ+ㅐ)</td><td>h o</td><td>왜 dho</td></tr>
+                <tr><td>ㅚ (ㅗ+ㅣ)</td><td>h l</td><td>외국 dhlrnr</td></tr>
+                <tr><td>ㅝ (ㅜ+ㅓ)</td><td>n j</td><td>뭐 anj</td></tr>
+                <tr><td>ㅞ (ㅜ+ㅔ)</td><td>n p</td><td>궤도 rnpeh</td></tr>
+                <tr><td>ㅟ (ㅜ+ㅣ)</td><td>n l</td><td>위 dnl</td></tr>
+                <tr><td>ㅢ (ㅡ+ㅣ)</td><td>m l</td><td>의사 dmltk</td></tr>
+                <tr><td>ㅒ</td><td>Shift+O</td><td>얘기 dOrl</td></tr>
+                <tr><td>ㅖ</td><td>Shift+P</td><td>예뻐요 dPQjdy</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="rz-compare kbd-table">
+              <thead>
+                <tr><th>Final</th><th>Keys</th><th>Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ㄳ</td><td>r t</td><td>넋 sjrt</td></tr>
+                <tr><td>ㄵ</td><td>s w</td><td>앉다 dkswek</td></tr>
+                <tr><td>ㄶ</td><td>s g</td><td>많다 aksgek</td></tr>
+                <tr><td>ㄺ</td><td>f r</td><td>닭 ekfr</td></tr>
+                <tr><td>ㄻ</td><td>f a</td><td>삶 tkfa</td></tr>
+                <tr><td>ㄼ</td><td>f q</td><td>여덟 duejfq</td></tr>
+                <tr><td>ㄽ</td><td>f t</td><td>외곬 dhlrhft</td></tr>
+                <tr><td>ㄾ</td><td>f x</td><td>핥다 gkfxek</td></tr>
+                <tr><td>ㄿ</td><td>f v</td><td>읊다 dmfvek</td></tr>
+                <tr><td>ㅀ</td><td>f g</td><td>잃다 dlfgek</td></tr>
+                <tr><td>ㅄ</td><td>q t</td><td>값 rkqt</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A capital letter in the key column means hold <code>Shift</code>: <code>Q</code> is Shift+Q, which gives ㅃ.</p>
+        </section>
+
+        <section class="section">
+          <h2>Words to practise</h2>
+          <p>Type the keys on the right and check that you get the word on the left. Capitals mean Shift.</p>
+          <div class="table-scroll">
+            <table class="rz-compare kbd-table kbd-practice">
+              <thead>
+                <tr><th>Word</th><th>Keys</th><th>Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>안녕하세요</td><td>dkssudgktpdy</td><td>Hello</td></tr>
+                <tr><td>감사합니다</td><td>rkatkgkqslek</td><td>Thank you</td></tr>
+                <tr><td>사랑해요</td><td>tkfkdgody</td><td>I love you</td></tr>
+                <tr><td>괜찮아요</td><td>rhoscksgdkdy</td><td>It's okay</td></tr>
+                <tr><td>한국어</td><td>gksrnrdj</td><td>Korean language</td></tr>
+                <tr><td>김치</td><td>rlacl</td><td>Kimchi</td></tr>
+                <tr><td>떡볶이</td><td>EjrqhRdl</td><td>Tteokbokki</td></tr>
+                <tr><td>없어요</td><td>djqtdjdy</td><td>There isn't any</td></tr>
+                <tr><td>예뻐요</td><td>dPQjdy</td><td>It's pretty</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Add a Korean keyboard to your own device</h2>
+          <p>
+            Once the layout feels familiar, you can turn on dubeolsik system-wide and type Korean in any app. Every major system uses the
+            same layout as the diagram above.
+          </p>
+          <ul class="device-steps">
+            <li>
+              <strong>Windows 11:</strong> Settings → Time &amp; language → Language &amp; region → Add a language → Korean. Switch languages
+              with <code>Windows</code>+<code>Space</code>, then press <code>Right Alt</code> to toggle between Hangul and English.
+            </li>
+            <li>
+              <strong>Mac:</strong> System Settings → Keyboard → Text Input → Edit → + → Korean → 2-Set Korean. Switch with
+              <code>Control</code>+<code>Space</code> or the Globe key.
+            </li>
+            <li>
+              <strong>iPhone and iPad:</strong> Settings → General → Keyboard → Keyboards → Add New Keyboard → Korean → Standard.
+              Tap the globe key to switch.
+            </li>
+            <li>
+              <strong>Android (Gboard):</strong> Gboard settings → Languages → Add keyboard → Korean, then choose the 2-set (dubeolsik)
+              layout. Tap the globe key or long-press the space bar to switch.
+            </li>
+          </ul>
+        </section>
+
         <section class="section faq">
           <h2>FAQ</h2>
 
           <div class="faq-item">
             <h3>Do I need to install anything to use this dubeolsik keyboard?</h3>
             <p>No. It's a web tool — open the page and type on your real keyboard. No Korean IME to install, no system keyboard to switch.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What does dubeolsik mean?</h3>
+            <p>
+              두벌식 means "two-set": one set of keys for consonants and one for vowels. A final consonant reuses the same key as the
+              starting consonant, and the keyboard works out which one you meant. The less common 세벌식 ("three-set") layout gives
+              final consonants their own keys instead.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Why did my last consonant jump to the next syllable?</h3>
+            <p>
+              That's normal dubeolsik behaviour. A consonant typed after a vowel is held as a possible final; if a vowel comes next, it
+              moves over to start a new syllable. <code>gks</code> is 한, but <code>gksk</code> is 하나. Keep typing and the word sorts
+              itself out.
+            </p>
           </div>
 
           <div class="faq-item">
