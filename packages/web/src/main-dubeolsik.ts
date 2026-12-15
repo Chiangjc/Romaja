@@ -34,4 +34,5 @@ document.querySelectorAll<HTMLButtonElement>("[data-keys]").forEach((btn) => {
   });
 });
 
-editor.focus();
+// 手機上一進頁面就 focus 會直接跳出鍵盤蓋住半個畫面，只在桌機自動 focus
+if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) editor.focus();

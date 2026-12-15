@@ -302,6 +302,11 @@ h1 {
   box-shadow: 0 0 0 1px var(--grid);
 }
 
+/* 手機用系統韓文鍵盤直接打的輸入框：用瀏覽器原本的游標 */
+.editor.native-input {
+  caret-color: var(--grid);
+}
+
 .editor.empty::before {
   content: attr(data-placeholder);
   color: #9aa3ad;
@@ -729,6 +734,20 @@ p code {
   margin-top: 0.6rem;
   font-size: 0.78rem;
   color: var(--ink-soft);
+}
+
+.kbd-legend-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .kbd-legend-desktop {
+    display: none;
+  }
+
+  .kbd-legend-touch {
+    display: inline;
+  }
 }
 
 .kbd-legend .kbd-shift-sample {

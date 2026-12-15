@@ -21,6 +21,8 @@ export interface DubeolsikEditorOptions {
   onSubmit?: () => void;
   /** 每次內容改變之後呼叫 */
   onChange?: () => void;
+  /** 用系統的韓文鍵盤直接打（不轉換英文字母）。沒指定時，手機、平板（觸控、沒有滑鼠）自動開啟 */
+  native?: boolean;
 }
 
 export interface DubeolsikEditor {
@@ -49,7 +51,63 @@ function feedChar(state: DubeolsikState, ch: string): DubeolsikState {
   return feedLiteral(state, ch);
 }
 
+/** 照鍵位序列打出來的韓文（data-placeholder、例句按鈕用） */
+function keysToHangul(keys: string): string {
+  let next = initialDubeolsikState();
+  for (const ch of keys) next = feedChar(next, ch);
+  return toPlainText(finalizeState(next));
+}
+
+const isTouchOnly = () => window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+/**
+ * 手機、平板：使用者裝了韓文鍵盤就直接用它打，這個框只是一般的文字框。
+ * 手機的韓文輸入法會用 composition 事件一邊組字一邊改 DOM，跟上面「每個鍵都整個重畫」的做法
+ * 互相衝突，所以這裡完全交給瀏覽器，不攔按鍵，要用的時候再讀文字。
+ */
+function createNativeEditor(root: HTMLElement, options: DubeolsikEditorOptions): DubeolsikEditor {
+  root.classList.add("native-input");
+  root.setAttribute("lang", "ko");
+  if (root.dataset.placeholder) root.dataset.placeholder = keysToHangul(root.dataset.placeholder);
+
+  const read = () => root.innerText.replace(/\n$/, "").normalize("NFC");
+  const changed = () => {
+    root.classList.toggle("empty", read() === "");
+    options.onChange?.();
+  };
+  const setText = (text: string) => {
+    root.textContent = text;
+    changed();
+  };
+
+  root.addEventListener("beforeinput", (e) => {
+    // 貼上、拖放的格式一律丟掉，只收純文字（-webkit-user-modify 管不到所有瀏覽器）
+    if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") {
+      e.preventDefault();
+      const text = e.dataTransfer?.getData("text/plain") ?? "";
+      if (text) document.execCommand("insertText", false, text);
+      return;
+    }
+    // 有 onSubmit（影片練習頁）時，Enter 是送出這一句，不換行
+    if ((e.inputType === "insertParagraph" || e.inputType === "insertLineBreak") && options.onSubmit) {
+      e.preventDefault();
+      options.onSubmit();
+    }
+  });
+  root.addEventListener("input", changed);
+  changed();
+
+  return {
+    text: read,
+    clear: () => setText(""),
+    finalize() {},
+    typeFresh: (keys) => setText(keysToHangul(keys)),
+    focus: (opts) => root.focus(opts),
+  };
+}
+
 export function createDubeolsikEditor(root: HTMLElement, options: DubeolsikEditorOptions): DubeolsikEditor {
+  if (options.native ?? isTouchOnly()) return createNativeEditor(root, options);
   let state: DubeolsikState = initialDubeolsikState();
 
   function render() {

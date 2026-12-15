@@ -9,6 +9,10 @@ export interface SoundChangeRule {
 export const SOUND_CHANGE_RULES: SoundChangeRule[] = [
   { name: "받침 ㅂ 鼻音化（ㅂ→ㅁ，在 ㄴ/ㅁ 前）", pattern: /m(?=[nm])/g, restore: "b" },
   { name: "받침 ㄱ 鼻音化（ㄱ→ㅇ，在 ㄴ/ㅁ 前）", pattern: /ng(?=[nm])/g, restore: "g" },
+  // 不是音變，是常見的拼法：ㅚ 照 RR 是 oe，但姓氏 최 普遍寫成 Choi，學習者也常照這樣打。
+  // 只在詞尾（choi）或後面接「子音＋母音」時（choigo、hoisa）才猜，避免 노인（noin）這種
+  // 本來沒歧義的詞多跳出一個候選。字面的 초이 仍然排第一（오이 是真的詞）。
+  { name: "ㅚ 拼成 oi（Choi → 최）", pattern: /oi(?=$|[^aeiouwy][aeiouwy])/g, restore: "oe" },
 ];
 
 interface Occurrence {

@@ -174,6 +174,8 @@ v1 仍需 responsive 排版讓手機看得下去，但不保證手機輸入體�
 
 輸入的 `r` 與 `l` 一律都收成 ㄹ，不分位置。`sarang` 與 `salang` 都得到 사랑。成本是零，但省掉學習者最常見的一種挫折。
 
+2026-12-11 補一條**候選層**的猜測（不改第一名）：ㅚ 常被拼成 `oi`（姓氏 Choi），所以 `choi` 的候選裡會多一個 최，字面的 초이 仍排第一。只在詞尾或後面接「子音＋母音」時才猜，避免 노인（`noin`）多跳候選。實作在 [input-state/pronunciation-rules.ts](packages/input-state/src/pronunciation-rules.ts)，跟音變猜測走同一條路。
+
 ### 4.2 Hangul 組字器
 
 整個組字邏輯是一行算術：

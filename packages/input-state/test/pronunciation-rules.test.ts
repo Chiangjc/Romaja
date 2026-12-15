@@ -44,3 +44,20 @@ describe("computeCandidates：常見音變猜測（claude.md 12.2 的縮小版�
     expect(candidates[0].hangul).toBe("안녕");
   });
 });
+
+describe("computeCandidates：ㅚ 拼成 oi", () => {
+  it("choi：字面 초이 第一名，최 也在候選裡", () => {
+    const candidates = computeCandidates("choi");
+    expect(candidates[0].hangul).toBe("초이");
+    expect(candidates.some((c) => c.hangul === "최")).toBe(true);
+  });
+
+  it("choigo、hoisa：최고、회사 可以被猜到", () => {
+    expect(computeCandidates("choigo").some((c) => c.hangul === "최고")).toBe(true);
+    expect(computeCandidates("hoisa").some((c) => c.hangul === "회사")).toBe(true);
+  });
+
+  it("noin：노인 不會多出 ㅚ 的候選", () => {
+    expect(computeCandidates("noin").map((c) => c.hangul)).toEqual(computeCandidates("noin").filter((c) => !/[뇌뇐]/.test(c.hangul)).map((c) => c.hangul));
+  });
+});
