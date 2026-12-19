@@ -50,6 +50,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/vi/" />
   </url>
   <url>
+    <loc>https://latype.com/th/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/th/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/th/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/th/" />
+  </url>
+  <url>
+    <loc>https://latype.com/en/th/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/th/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/th/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://latype.com/th/" />
+  </url>
+  <url>
     <loc>https://latype.com/romanize/</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://latype.com/romanize/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://latype.com/en/romanize/" />

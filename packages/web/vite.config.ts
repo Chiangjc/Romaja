@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { siteNav } from "../site-nav/index.mjs";
+import { thaiKeyboardHtml } from "./src/thai-keyboard";
 import { cardHtml, type LessonSummary } from "./src/video/cards";
 
 // Latype Practice 選單：建置時就把 public/lessons/index.json 的卡片寫進 <!--lesson-list-->，
@@ -18,6 +19,14 @@ function lessonList(): Plugin {
         return html.replace("<!--lesson-list-->", lessons.map((l) => cardHtml(ui, l)).join("\n"));
       },
     },
+  };
+}
+
+// 泰文鍵位圖：從 engine-th 的鍵位表畫出來，寫進 <!--kbd-th-->
+function thaiKeyboard(): Plugin {
+  return {
+    name: "latype-thai-keyboard",
+    transformIndexHtml: { order: "pre", handler: (html) => html.replace("<!--kbd-th-->", () => thaiKeyboardHtml()) },
   };
 }
 
@@ -49,7 +58,7 @@ function feedback(): Plugin {
 
 export default defineConfig({
   // 頁首、⇄ 方向切換列、工具清單由 site-nav 產生
-  plugins: [siteNav(), lessonList(), feedback()],
+  plugins: [siteNav(), lessonList(), thaiKeyboard(), feedback()],
   server: {
     port: process.env.PORT ? Number(process.env.PORT) : 5173,
   },
@@ -64,6 +73,8 @@ export default defineConfig({
         enJa: resolve(__dirname, "en/ja/index.html"),
         vi: resolve(__dirname, "vi/index.html"),
         enVi: resolve(__dirname, "en/vi/index.html"),
+        th: resolve(__dirname, "th/index.html"),
+        enTh: resolve(__dirname, "en/th/index.html"),
         dubeolsik: resolve(__dirname, "dubeolsik/index.html"),
         enDubeolsik: resolve(__dirname, "en/dubeolsik/index.html"),
         romanize: resolve(__dirname, "romanize/index.html"),

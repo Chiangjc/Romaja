@@ -47,6 +47,15 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9
 
+  packages/engine-th:
+    devDependencies:
+      typescript:
+        specifier: ^5.6.0
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.0
+        version: 2.1.9
+
   packages/engine-vi:
     devDependencies:
       typescript:
@@ -124,6 +133,9 @@ importers:
       '@romanization/engine-ja':
         specifier: workspace:*
         version: link:../engine-ja
+      '@romanization/engine-th':
+        specifier: workspace:*
+        version: link:../engine-th
       '@romanization/engine-vi':
         specifier: workspace:*
         version: link:../engine-vi

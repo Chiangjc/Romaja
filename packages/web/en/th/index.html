@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Thai Keyboard Online | Kedmanee Layout With Live Romanization</title>
+    <meta name="description" content="Type Thai on an English keyboard with the standard Kedmanee layout. Full key map, and the romanized reading appears as you type. No install, no login, and your text stays in your browser." />
+    <link rel="canonical" href="https://latype.com/en/th/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://latype.com/th/" />
+    <link rel="alternate" hreflang="en" href="https://latype.com/en/th/" />
+    <link rel="alternate" hreflang="x-default" href="https://latype.com/th/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Thai Keyboard Online" />
+    <meta property="og:title" content="Thai Keyboard Online | Kedmanee Layout With Live Romanization" />
+    <meta property="og:description" content="Type Thai on an English keyboard with the standard Kedmanee layout. Full key map, and the romanized reading appears as you type. No install, no login, and your text stays in your browser." />
+    <meta property="og:url" content="https://latype.com/en/th/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <link rel="stylesheet" href="../../src/style.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to download or install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It's a web page: open it and type. You don't need to add a Thai keyboard to your system."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Thai keyboard layout is this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kedmanee (เกษมณี), the most widely used layout in Thailand and the default Thai keyboard on Windows and macOS. The positions you learn here work on your own computer's Thai keyboard too. The less common Pattachote layout isn't included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I type Thai with romanization instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Many Thai letters share a sound (ส, ศ, ษ and ซ are all s), and romanization leaves out tones and vowel length, so there is no way to tell which letter you mean. On the Thai layout each key is always one character, so nothing has to be guessed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I type ordinary digits like 1, 2, 3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The number row on a Thai keyboard holds Thai letters, so switch to “English and numbers” first or use the number pad. Thai digits such as ๑ ๒ ๓ are on Shift plus the number row."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. On a phone or tablet, switch to your device's own Thai keyboard and type in the box; the reading still appears below. If you haven't added one yet: on iPhone, go to Settings › General › Keyboard › Keyboards › Add New Keyboard and choose Thai; on Android (Gboard), go to Settings › Languages › Add keyboard and choose Thai."
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <!--site-header-->
+
+    <div class="page">
+      <main>
+        <div class="page-intro">
+          <h1>Thai Keyboard Online</h1>
+          <p class="lede">Type Thai on the standard layout with the key map right in front of you, and see how each word is read as you go.</p>
+          <!--direction-switch-->
+        </div>
+
+        <div class="tool-card">
+          <section class="section kbd-section">
+            <p class="kbd-legend">
+              Hold Shift for the <span class="kbd-shift-sample">small blue characters</span>: Shift+L is <span lang="th">ศ</span>. The <span lang="th">◌</span> stands for the consonant the mark attaches to.
+              <span class="kbd-legend-desktop">The key map isn't clickable; type on your real keyboard.</span><span class="kbd-legend-touch">On a phone, switch to your phone's Thai keyboard and type in the box below.</span>
+            </p>
+            <!--kbd-th-->
+          </section>
+
+          <div class="mode-switch th-mode" role="group" aria-label="Keyboard mode">
+            <button type="button" data-mode="th" class="mode-btn active" aria-pressed="true">Thai</button>
+            <button type="button" data-mode="en" class="mode-btn" aria-pressed="false">English and numbers</button>
+          </div>
+
+          <div class="editor-wrap">
+            <textarea
+              id="editor"
+              class="rz-input th-input"
+              lang="th"
+              aria-label="Thai input"
+              placeholder="สวัสดีครับ"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              autocomplete="off"
+            ></textarea>
+          </div>
+          <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
+
+          <p class="th-reading-label" aria-hidden="true">Reading (romanization)</p>
+          <div id="reading" class="rz-output empty" role="status" aria-label="Reading" data-placeholder="sa-wat-di khrap"></div>
+
+          <div class="actions">
+            <button id="copy" type="button">Copy</button>
+            <button id="clear" type="button">Clear</button>
+          </div>
+
+          <div class="examples">
+            <p class="examples-label">Try:</p>
+            <ul class="example-list">
+              <li><button type="button" lang="th" data-example="สวัสดีครับ">สวัสดีครับ</button></li>
+              <li><button type="button" lang="th" data-example="ขอบคุณค่ะ">ขอบคุณค่ะ</button></li>
+              <li><button type="button" lang="th" data-example="ไม่เป็นไร">ไม่เป็นไร</button></li>
+              <li><button type="button" lang="th" data-example="อร่อยมาก">อร่อยมาก</button></li>
+              <li><button type="button" lang="th" data-example="กรุงเทพ">กรุงเทพ</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>Find the key in the same position on your English keyboard and press it. For example, <code>l;ylfu</code> gives “<span lang="th">สวัสดี</span>”.</li>
+            <li>The reading appears below as you type, which makes typos easy to spot. It follows the official RTGS spelling, which does not show tones.</li>
+            <li>Press Copy and paste the text into a chat, document or translator. For ordinary digits or English, switch to “English and numbers”.</li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h2>Common words, key by key</h2>
+          <p>A capital letter means hold Shift: <code>I</code> is Shift+I.</p>
+          <div class="table-scroll">
+            <table class="rz-compare rz-phrases th-words">
+              <thead>
+                <tr><th>Thai</th><th>Keys</th><th>Reading</th><th>Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td lang="th">สวัสดี</td><td>l;ylfu</td><td>sa-wat-di</td><td>hello</td></tr>
+                <tr><td lang="th">ขอบคุณ</td><td>-v[86I</td><td>khop-khun</td><td>thank you</td></tr>
+                <tr><td lang="th">ครับ</td><td>8iy[</td><td>khrap</td><td>polite ending (men)</td></tr>
+                <tr><td lang="th">ค่ะ</td><td>8jt</td><td>kha</td><td>polite ending (women)</td></tr>
+                <tr><td lang="th">ใช่</td><td>.=j</td><td>chai</td><td>yes, that&#x27;s right</td></tr>
+                <tr><td lang="th">ไม่</td><td>w,j</td><td>mai</td><td>no, not</td></tr>
+                <tr><td lang="th">น้ำ</td><td>ohe</td><td>nam</td><td>water</td></tr>
+                <tr><td lang="th">อร่อย</td><td>vijvp</td><td>a-roi</td><td>delicious</td></tr>
+                <tr><td lang="th">เท่าไหร่</td><td>gmjkwsij</td><td>thao-rai</td><td>how much</td></tr>
+                <tr><td lang="th">ไม่เป็นไร</td><td>w,jgxHowi</td><td>mai pen-rai</td><td>never mind</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>The order to type Thai in</h2>
+          <p>Thai is typed by where things are written, not by the order you say them:</p>
+          <ol class="steps">
+            <li><strong>Vowels written in front come first</strong>: <span lang="th">เ แ โ ไ ใ</span> sit to the left of the consonant, so type them before it. <span lang="th">ไทย</span> is <span lang="th">ไ</span>, <span lang="th">ท</span>, <span lang="th">ย</span>.</li>
+            <li><strong>Consonant → vowel above or below → tone mark</strong>: <span lang="th">ที่</span> is <span lang="th">ท</span>, <span lang="th">◌ี</span>, <span lang="th">◌่</span>.</li>
+            <li><strong><span lang="th">ำ</span> is the exception: the tone mark goes first</strong>. <span lang="th">น้ำ</span> is <span lang="th">น</span>, <span lang="th">◌้</span>, <span lang="th">ำ</span>.</li>
+            <li><strong><span lang="th">แ</span> is its own key</strong>, not <span lang="th">เ</span> typed twice.</li>
+          </ol>
+          <p>If you type the tone mark and vowel in the wrong order, or use two <span lang="th">เ</span> for <span lang="th">แ</span>, this page corrects it. Those mistakes look right on screen, but searches and dictionaries won't find the word.</p>
+        </section>
+
+        <section class="section faq">
+          <h2>FAQ</h2>
+
+          <div class="faq-item">
+            <h3>Do I need to download or install anything?</h3>
+            <p>No. It's a web page: open it and type. You don't need to add a Thai keyboard to your system.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Which Thai keyboard layout is this?</h3>
+            <p>Kedmanee (<span lang="th">เกษมณี</span>), the most widely used layout in Thailand and the default Thai keyboard on Windows and macOS. The positions you learn here work on your own computer's Thai keyboard too. The less common Pattachote layout isn't included.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Can I type Thai with romanization instead?</h3>
+            <p>No. Many Thai letters share a sound (<span lang="th">ส</span>, <span lang="th">ศ</span>, <span lang="th">ษ</span> and <span lang="th">ซ</span> are all s), and romanization leaves out tones and vowel length, so there is no way to tell which letter you mean. On the Thai layout each key is always one character, so nothing has to be guessed.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How do I type ordinary digits like 1, 2, 3?</h3>
+            <p>The number row on a Thai keyboard holds Thai letters, so switch to “English and numbers” first or use the number pad. Thai digits such as <span lang="th">๑ ๒ ๓</span> are on Shift plus the number row.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Does it work on a phone?</h3>
+            <p>Yes. On a phone or tablet, switch to your device's own Thai keyboard and type in the box; the reading still appears below. If you haven't added one yet: on iPhone, go to Settings › General › Keyboard › Keyboards › Add New Keyboard and choose Thai; on Android (Gboard), go to Settings › Languages › Add keyboard and choose Thai.</p>
+          </div>
+        </section>
+
+        <section class="section about">
+          <h2>Why I built this</h2>
+          <p>Thai has 44 consonant letters, plus vowels and tone marks, and they fill even the number row, so the layout takes a while to learn. This page keeps the key map next to the box and shows the reading right away, so you can practise the letters and the keyboard together. To see how a longer passage is read, use <a href="/en/romanize/th/">Thai to romanization</a>.</p>
+        </section>
+
+        <!--tool-index-->
+      </main>
+
+      <footer>
+        <ul class="badges" aria-hidden="true">
+          <li>Client-side</li>
+          <li>No install</li>
+          <li>No login</li>
+        </ul>
+        <p>This tool is still under active development. <a href="/en/privacy/">Privacy Policy</a></p>
+        <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+      </footer>
+    </div>
+    <script type="module" src="../../src/main-th.ts"></script>
+  </body>
+</html>

@@ -16,7 +16,7 @@ describe("renderHeader", () => {
     expect(html).toContain('<a href="/">韓文</a>');
     expect(html).toContain('<a href="/ja/" aria-current="page">日文</a>');
     expect(html).toContain('<a href="/romanize/zh/">中文</a>');
-    expect(html).toContain('<a href="/romanize/th/">泰文</a>');
+    expect(html).toContain('<a href="/th/">泰文</a>');
     expect(html).toContain('href="/en/ja/"');
   });
 
@@ -65,9 +65,9 @@ describe("renderDirectionSwitch", () => {
 });
 
 describe("renderToolIndex", () => {
-  it("列出全部八個工具加上練習，目前這頁標成 aria-current", () => {
+  it("列出全部工具加上練習，目前這頁標成 aria-current", () => {
     const html = renderToolIndex({ htmlPath: "/en/romanize/zh/index.html" });
-    expect(html.match(/class="lang-card"/g)).toHaveLength(10);
+    expect(html.match(/class="lang-card"/g)).toHaveLength(11);
     expect(html).toContain("All tools");
     expect(html).toContain('href="/en/dubeolsik/"');
     expect(html).toContain('href="/en/romanize/zh/" aria-current="page"');
@@ -77,7 +77,7 @@ describe("renderToolIndex", () => {
     const html = renderToolIndex({ htmlPath: "/index.html" });
     const [, typing, converting] = html.split('<h3 class="tool-group-title">');
     expect(typing).toMatch(/^用英文鍵盤打外文/);
-    expect(typing.match(/class="lang-card"/g)).toHaveLength(4);
+    expect(typing.match(/class="lang-card"/g)).toHaveLength(5);
     expect(typing).toContain('href="/dubeolsik/"');
     expect(typing).toContain('href="/vi/"');
     expect(converting).toMatch(/^外文轉羅馬拼音/);
@@ -100,6 +100,15 @@ describe("越南文", () => {
     expect(back).toContain('class="dir-swap" href="/en/vi/"');
     expect(back).toContain("Vietnamese");
     expect(back).toContain("Telex");
+  });
+});
+
+describe("泰文", () => {
+  it("標準鍵位打字頁和轉換頁用 ⇄ 互連", () => {
+    expect(renderDirectionSwitch({ htmlPath: "/th/index.html" })).toContain('class="dir-swap" href="/romanize/th/"');
+    const back = renderDirectionSwitch({ htmlPath: "/en/romanize/th/index.html" });
+    expect(back).toContain('class="dir-swap" href="/en/th/"');
+    expect(back).toContain("Switch to typing Thai with Kedmanee");
   });
 });
 

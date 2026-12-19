@@ -97,7 +97,15 @@ export const LANGUAGES = [
     id: "th",
     name: { zh: "泰文", en: "Thai" },
     roman: { zh: "羅馬拼音", en: "Romanization" },
-    type: [],
+    // 照泰文標準鍵位打。泰文同音字母多、羅馬拼音不標聲調，沒有詞典就沒辦法用羅馬拼音打
+    type: [
+      {
+        path: "/th/",
+        label: { zh: "標準鍵位", en: "Kedmanee" },
+        title: { zh: "用標準鍵位打泰文", en: "Type Thai on Kedmanee" },
+        sample: ["l;ylfu", "สวัสดี"],
+      },
+    ],
     romanize: {
       path: "/romanize/th/",
       title: { zh: "泰文轉羅馬拼音", en: "Thai to romanization" },
@@ -199,7 +207,7 @@ ${tabs.join("\n")}
 /**
  * ⇄ 方向切換列：左邊是輸入、右邊是輸出，⇄ 連到反方向的工具。
  * 打字頁的左邊列出這個語言所有的輸入法（韓文：羅馬拼音／두벌식），可以直接換。
- * 只有轉換頁的語言（中文、泰文）沒有反方向，不顯示。
+ * 只有轉換頁的語言（中文）沒有反方向，不顯示。
  * @param {{ htmlPath: string }} opts
  */
 export function renderDirectionSwitch({ htmlPath }) {
@@ -240,7 +248,7 @@ export function renderDirectionSwitch({ htmlPath }) {
     left = `<span class="dir-side dir-from">${esc(name)}</span>`;
     right = `<span class="dir-side">${esc(roman)}</span>`;
     swapHref = localize(lang.type[0].path, ui);
-    swapLabel = ui === "en" ? `Switch to typing ${name} with ${roman.toLowerCase()}` : `切換成用${lang.type[0].label[ui]}打${name}`;
+    swapLabel = ui === "en" ? `Switch to typing ${name} with ${lang.type[0].label[ui]}` : `切換成用${lang.type[0].label[ui]}打${name}`;
   }
   const label = ui === "en" ? "Direction" : "轉換方向";
   return `<nav class="direction-switch" aria-label="${label}">
