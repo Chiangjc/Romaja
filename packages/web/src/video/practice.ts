@@ -9,6 +9,7 @@ import { currentLocale } from "../i18n.js";
 import { check, isSyllable, mask, spelling, syllableCount, type CheckResult } from "./compare.js";
 import { createPlayer, type SegmentPlayer } from "./player.js";
 import { PREFS_KEY, loadJson, progressKey as progressKeyOf, saveJson, saveLast, type Progress } from "./storage.js";
+import { loadKoreanFrequency } from "../ko-frequency.js";
 
 interface Sentence {
   s: number;
@@ -407,3 +408,5 @@ loadLesson().then((lesson) => {
   }
   start(lesson);
 });
+
+void loadKoreanFrequency();

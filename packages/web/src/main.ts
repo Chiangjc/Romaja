@@ -1,5 +1,6 @@
 import { createEditor } from "./editor.js";
 import { currentLocale } from "./i18n.js";
+import { loadKoreanFrequency } from "./ko-frequency.js";
 
 const locale = currentLocale();
 
@@ -35,3 +36,4 @@ document.querySelectorAll<HTMLButtonElement>("[data-example]").forEach((btn) => 
 
 // 載入時不捲動：視窗很矮時捲下去會讓 ⇄ 跟另一頁的位置對不上，沒辦法原地連續切換
 editor.focus({ preventScroll: true });
+void loadKoreanFrequency();

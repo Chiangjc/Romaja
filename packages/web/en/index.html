@@ -60,7 +60,7 @@
             "name": "Can it type names or new words that aren't in any dictionary?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. This isn't a dictionary lookup. It builds syllables straight from Hangul spelling rules, so any valid romanization works, including names, places, and words no dictionary has caught up with yet."
+              "text": "Yes. It builds syllables straight from Hangul spelling rules, so any valid romanization works, including names, places, and words no dictionary has caught up with yet. Word frequencies only decide which candidate comes first; they never limit what you can type."
             }
           },
           {
@@ -277,9 +277,9 @@
           <div class="faq-item">
             <h3>Can it type names or new words that aren't in any dictionary?</h3>
             <p>
-              Yes. This isn't a dictionary lookup. It builds syllables straight from Hangul spelling rules, so
+              Yes. It builds syllables straight from Hangul spelling rules, so
               any valid romanization works, including names, places, and words no dictionary has caught up with
-              yet.
+              yet. Word frequencies only decide which candidate comes first; they never limit what you can type.
             </p>
           </div>
 
@@ -321,6 +321,7 @@
         </ul>
         <p>This tool is still under active development. <a href="/en/privacy/">Privacy Policy</a></p>
         <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+        <p>Candidate ranking uses word frequencies adapted from <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> by Hermit Dave (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>).</p>
       </footer>
     </div>
     <script type="module" src="../src/main.ts"></script>

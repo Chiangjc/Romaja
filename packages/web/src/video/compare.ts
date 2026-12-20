@@ -113,7 +113,7 @@ export function firstCandidate(romaja: string): string | undefined {
 }
 
 /**
- * 正確拼法：每一段韓文照拼寫轉成羅馬字。直接打這串字會被引擎轉錯的（例如 가을 → gaeul 會先出 개울），
+ * 正確拼法：每一段韓文照拼寫轉成羅馬字。直接打這串字會被引擎轉錯的（例如 바다 → bada 可能先出 받아），
  * 改成每個音節之間加連字號（ga-eul），保證照著打就對。
  */
 export function spelling(answer: string): string {

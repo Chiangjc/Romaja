@@ -1,8 +1,22 @@
-import { rankedCandidatesWithSpelling } from "@romanization/engine";
+import { rankByFrequency, rankedCandidatesWithSpelling, type FrequencyScore } from "@romanization/engine";
 import type { Candidate } from "./types.js";
 import { pronunciationVariants } from "./pronunciation-rules.js";
 
 const MAX_CANDIDATES = 3;
+
+let frequencyScore: FrequencyScore | null = null;
+
+/**
+ * 設定詞頻分數，之後的候選都照它排序；null 則只用規則排序。
+ * 詞表在網頁打開後才下載（web/src/ko-frequency.ts），載好之前、載入失敗都照規則走，不影響打字。
+ */
+export function setFrequencyScore(score: FrequencyScore | null): void {
+  frequencyScore = score;
+}
+
+function byFrequency(candidates: Candidate[]): Candidate[] {
+  return frequencyScore ? rankByFrequency(candidates, frequencyScore) : candidates;
+}
 
 /**
  * 照字面拼字的候選，加上「常見音變」猜測還原出來的候選（見 pronunciation-rules.ts）。
@@ -12,12 +26,11 @@ const MAX_CANDIDATES = 3;
  * 最後面再裁切到 MAX_CANDIDATES，常常會被字面的其他歧義擠出候選框。所以固定保留至少
  * 一格給猜測還原的候選（若存在），字面候選永遠至少留一格。
  *
- * 已知限制：如果猜測還原出來的變體字串本身又有雙收音（ㅆ／ㅄ 之類）造成的額外切法歧義
- * （例如 없습니다／있습니다 這種詞），目標答案可能排到猜測候選自己的第 3 名以後，保留的
- * 這一格搶救不到——這種複合歧義需要詞頻表才能穩定解決，這次刻意不做（見 plan 的範圍界線）。
+ * 有詞頻表時，猜測還原的候選先照詞頻排過，最好的那個就是第一個，所以只需要保留一格；
+ * 沒有詞頻表時，像 없습니다 這種本身又有切法歧義的詞，目標答案可能排在猜測候選的後面而看不到。
  */
 function candidatesWithPronunciationGuesses(spelling: string): Candidate[] {
-  const literal = rankedCandidatesWithSpelling(spelling);
+  const literal = byFrequency(rankedCandidatesWithSpelling(spelling));
   const seen = new Set(literal.map((c) => c.hangul));
   const guessed: Candidate[] = [];
   for (const variant of pronunciationVariants(spelling)) {
@@ -28,8 +41,8 @@ function candidatesWithPronunciationGuesses(spelling: string): Candidate[] {
       }
     }
   }
-  const reserved = Math.min(guessed.length, MAX_CANDIDATES - 1);
-  return [...literal.slice(0, MAX_CANDIDATES - reserved), ...guessed];
+  const reserved = Math.min(guessed.length, frequencyScore ? 1 : MAX_CANDIDATES - 1);
+  return [...literal.slice(0, MAX_CANDIDATES - reserved), ...byFrequency(guessed)];
 }
 
 /**
@@ -41,6 +54,8 @@ function candidatesWithPronunciationGuesses(spelling: string): Candidate[] {
  * 如果只在某個點插一個連字號當「硬邊界」（如 chijeubol-i，只確保 bol／i 不會被切成別的組合），
  * 該連字號兩側各自照多音節貪婪排序取最佳解，一樣回傳唯一解——連字號保證的只是邊界位置，
  * 不是段內一定只有一個音節。
+ *
+ * 連字號路徑不用詞頻：使用者已經自己決定邊界了，要的是固定、可預期的結果。
  */
 export function computeCandidates(spelling: string): Candidate[] {
   if (!spelling.includes("-")) {
