@@ -357,6 +357,7 @@ h1 {
 
 .editor.empty::before {
   content: attr(data-placeholder);
+  margin-left: 4px; /* 游標在最前面，不要壓到第一個字 */
   color: #9aa3ad;
 }
 
@@ -868,6 +869,101 @@ p code {
   }
 }
 
+/* 두벌식頁在手機、平板上：只留鍵位圖，輸入框和方向切換收起來。
+   點「我有外接鍵盤」後 <html> 加上 .ext-kbd，恢復成桌機的樣子 */
+.kbd-touch-note {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html:not(.ext-kbd) .kbd-touch-note {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  html:not(.ext-kbd) .needs-keyboard,
+  html:not(.ext-kbd) .page:has(.kbd-touch-note) .direction-switch {
+    display: none;
+  }
+
+  .ext-kbd .kbd-legend-desktop {
+    display: inline;
+  }
+
+  .ext-kbd .kbd-legend-touch {
+    display: none;
+  }
+
+  /* 其他韓文打字頁：輸入側只剩一種輸入法，不用再框一次 */
+  .dir-choices a.dir-needs-kbd:not([aria-current]) {
+    display: none;
+  }
+
+  .dir-choices:has(.dir-needs-kbd:not([aria-current])) a[aria-current="page"] {
+    background: none;
+    box-shadow: none;
+  }
+}
+
+.kbd-touch-note p {
+  margin: 0;
+}
+
+.kbd-touch-go {
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--grid);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kbd-touch-ext {
+  padding: 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+/* 窄螢幕：두벌식鍵位圖縮到整張看得見，不用左右捲 */
+@media (max-width: 600px) {
+  .kbd-diagram:not(.kbd-th) {
+    --gap: 0.2rem;
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .kbd-diagram:not(.kbd-th) .kbd-row {
+    gap: var(--gap);
+  }
+
+  .kbd-diagram:not(.kbd-th) .kbd-key:not(.kbd-space) {
+    width: calc((100cqw - 9 * var(--gap)) / 10);
+  }
+
+  .kbd-diagram:not(.kbd-th) .kbd-row-2 {
+    margin-left: 5cqw;
+  }
+
+  .kbd-diagram:not(.kbd-th) .kbd-row-3 {
+    margin-left: 10cqw;
+  }
+
+  .kbd-diagram:not(.kbd-th) .kbd-shift {
+    left: 0.15rem;
+    top: 0.05rem;
+  }
+
+  .kbd-diagram:not(.kbd-th) .kbd-latin {
+    right: 0.15rem;
+    bottom: 0.05rem;
+  }
+}
+
 .kbd-legend .kbd-shift-sample {
   color: var(--grid);
   font-weight: 700;
@@ -991,15 +1087,11 @@ footer p {
 
   /* 右下角的回饋按鈕（feedback.css）不要壓到卡片的字和頁尾最後一行 */
   main .practice-promo {
-    padding-right: 5rem;
-  }
-
-  html[lang="en"] .practice-promo {
-    padding-right: 7rem;
+    padding-right: 4.25rem;
   }
 
   footer {
-    padding-bottom: 3rem;
+    padding-bottom: 3.75rem;
   }
 
   /* 두벌식鍵位圖縮小到手機一屏塞得下，不用橫向捲動或縮放就看得到整張圖 */
@@ -1224,6 +1316,12 @@ footer p {
   font-size: 0.9rem;
   font-weight: 700;
   text-align: center;
+}
+
+/* 輸出那一側只是標示，不能按：不畫框，才不會像按鈕 */
+.dir-side:not(.dir-from) {
+  border-color: transparent;
+  background: var(--subtle);
 }
 
 .dir-side.dir-from {

@@ -15,6 +15,8 @@ export interface DubeolsikEditorOptions {
   /** 系統輸入法（中日韓模式）開著時，提示文字放在這裡 */
   imeWarning?: HTMLElement;
   imeWarningText: string;
+  /** 手機用系統鍵盤打、卻打出英文字母時的提示（這裡不轉換，要切到韓文鍵盤） */
+  latinHint?: string;
   /** 輸入框是空的時候按 Tab 或 Enter，把 data-placeholder（鍵位序列）打進去（두벌식頁用） */
   fillPlaceholderOnEmpty?: boolean;
   /** 按 Enter：有設定就先把正在組的字定案，再呼叫它（影片頁用來送出這一句） */
@@ -33,6 +35,8 @@ export interface DubeolsikEditor {
   finalize(): void;
   /** 清空後照順序按這些鍵（大寫＝按住 Shift），最後定案 */
   typeFresh(keys: string): void;
+  /** 換成這段已經確定的文字（從另一種輸入法切過來時用） */
+  setText(text: string): void;
   focus(options?: FocusOptions): void;
 }
 
@@ -58,7 +62,7 @@ function keysToHangul(keys: string): string {
   return toPlainText(finalizeState(next));
 }
 
-const isTouchOnly = () => window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+export const isTouchOnly = () => window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
 /**
  * 手機、平板：使用者裝了韓文鍵盤就直接用它打，這個框只是一般的文字框。
@@ -72,7 +76,11 @@ function createNativeEditor(root: HTMLElement, options: DubeolsikEditorOptions):
 
   const read = () => root.innerText.replace(/\n$/, "").normalize("NFC");
   const changed = () => {
-    root.classList.toggle("empty", read() === "");
+    const text = read();
+    root.classList.toggle("empty", text === "");
+    if (options.imeWarning && options.latinHint) {
+      options.imeWarning.textContent = /[a-zA-Z]{3,}$/.test(text) ? options.latinHint : "";
+    }
     options.onChange?.();
   };
   const setText = (text: string) => {
@@ -102,6 +110,7 @@ function createNativeEditor(root: HTMLElement, options: DubeolsikEditorOptions):
     clear: () => setText(""),
     finalize() {},
     typeFresh: (keys) => setText(keysToHangul(keys)),
+    setText,
     focus: (opts) => root.focus(opts),
   };
 }
@@ -219,6 +228,7 @@ export function createDubeolsikEditor(root: HTMLElement, options: DubeolsikEdito
       for (const ch of keys) next = feedChar(next, ch);
       dispatch(finalizeState(next));
     },
+    setText: (text) => dispatch({ ...initialDubeolsikState(), committed: text }),
     focus: (opts) => root.focus(opts),
   };
 }

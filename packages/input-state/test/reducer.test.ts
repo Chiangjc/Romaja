@@ -45,10 +45,9 @@ describe("候選切換（↓/↑/數字鍵）", () => {
     expect(state.composing!.selectedIndex).toBe(0);
 
     state = reduce(state, { type: "digit", n: 2 });
-    expect(state.composing!.selectedIndex).toBe(1);
-    expect(state.composing).not.toBeNull(); // 數字鍵只是選取，不會自動送出
+    expect(state.composing).toBeNull(); // 數字鍵直接選定，不插空格
+    expect(state.segments).toHaveLength(1);
 
-    state = reduce(state, { type: "space" });
     expect(state.segments[0]).toEqual({ kind: "word", spelling: "gaeul", hangul: candidates[1].hangul });
   });
 
@@ -57,7 +56,7 @@ describe("候選切換（↓/↑/數字鍵）", () => {
     const before = state.composing!.selectedIndex;
     state = reduce(state, { type: "digit", n: 3 });
     // 只有 2 個候選時，按 3 應該沒反應
-    if (state.composing!.candidates.length < 3) {
+    if (state.composing && state.composing.candidates.length < 3) {
       expect(state.composing!.selectedIndex).toBe(before);
     }
   });
@@ -153,8 +152,8 @@ describe("標點符號：視同確定，直接輸出", () => {
 describe("點擊修正", () => {
   it("點擊已確定的詞會重開候選，且能重選、能對回原本選的候選", () => {
     let state = typeChars(initialState(), "gaeul");
-    state = reduce(state, { type: "digit", n: 2 }); // 選第二個候選（가을）
     const secondChoice = state.composing!.candidates[1].hangul;
+    state = reduce(state, { type: "digit", n: 2 }); // 選第二個候選（가을）
     state = reduce(state, { type: "space" });
     expect(state.segments[0].kind).toBe("word");
 

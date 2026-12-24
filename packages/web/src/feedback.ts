@@ -72,7 +72,8 @@ function setup(): void {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "fb-btn";
-  btn.textContent = t.button;
+  btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>${t.button}</span>`;
+  btn.setAttribute("aria-label", t.button);
   btn.setAttribute("aria-haspopup", "dialog");
 
   const dlg = document.createElement("dialog");
@@ -103,6 +104,20 @@ function setup(): void {
     </form>`;
 
   document.body.append(btn, dlg);
+
+  // 窄螢幕上按鈕會蓋到內容：往下讀的時候收起來，往上捲或到頁尾再出現（樣式只在窄螢幕生效）
+  let last = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = Math.max(0, window.scrollY);
+      const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 8;
+      if (Math.abs(y - last) < 6 && !atEnd) return;
+      btn.classList.toggle("fb-away", y > last && !atEnd);
+      last = y;
+    },
+    { passive: true },
+  );
 
   const form = dlg.querySelector("form") as HTMLFormElement;
   const status = dlg.querySelector(".fb-status") as HTMLElement;

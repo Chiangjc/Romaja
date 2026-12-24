@@ -76,7 +76,7 @@
             "name": "Can I use this dubeolsik keyboard on my phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. On a phone or tablet, switch to your phone's own Korean keyboard and type straight into the box (dubeolsik or cheonjiin both work), then tap Copy. If you haven't added a Korean keyboard yet: on iPhone go to Settings › General › Keyboard › Keyboards › Add New Keyboard and pick Korean; on Android (Gboard) go to Settings › Languages › Add keyboard and pick Korean."
+              "text": "You can look up the layout, but typing on it works best with a computer's keyboard. On a phone, the romanization keyboard is easier, or add your phone's own Korean keyboard: on iPhone go to Settings › General › Keyboard › Keyboards › Add New Keyboard and pick Korean; on Android (Gboard) go to Settings › Languages › Add keyboard and pick Korean. If your phone or tablet has a keyboard attached, tap “I have a keyboard attached” under the layout to type."
             }
           },
           {
@@ -98,7 +98,7 @@
       <main>
         <div class="page-intro">
           <h1>Type Korean on Dubeolsik</h1>
-          <p class="lede">South Korea's official keyboard layout, typed right in your browser — no Korean IME to install.</p>
+          <p class="lede"><span class="kbd-legend-desktop">South Korea's official keyboard layout, typed right in your browser — no Korean IME to install.</span><span class="kbd-legend-touch">South Korea's official keyboard layout: look up which key each letter is on.</span></p>
           <p class="trust-line">Free · No install · Your text stays in your browser</p>
           <!--direction-switch-->
         </div>
@@ -107,7 +107,7 @@
           <section class="section kbd-section">
             <p class="kbd-legend">
               The small <span class="kbd-shift-sample">blue letter</span> in the top-left corner of a key needs Shift —
-              Shift+R gives ㄲ. <span class="kbd-legend-desktop">The diagram itself isn't clickable; type on your real keyboard.</span><span class="kbd-legend-touch">On a phone, switch to your phone's Korean keyboard and type in the box below.</span>
+              Shift+R gives ㄲ. <span class="kbd-legend-desktop">The diagram itself isn't clickable; type on your real keyboard.</span>
             </p>
 
             <div class="kbd-scroll">
@@ -151,38 +151,47 @@
             </div>
           </section>
 
-          <div class="editor-wrap">
-            <div
-              id="editor"
-              class="editor"
-              tabindex="0"
-              contenteditable="true"
-              inputmode="text"
-              autocapitalize="off"
-              autocorrect="off"
-              spellcheck="false"
-              autocomplete="off"
-              role="textbox"
-              aria-multiline="true"
-              aria-label="Dubeolsik keyboard input"
-              data-placeholder="dkssudgktpy"
-            ></div>
-          </div>
-          <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
-
-          <div class="actions">
-            <button id="copy" type="button">Copy</button>
-            <button id="clear" type="button">Clear</button>
+          <!-- 手機、平板（觸控、沒有滑鼠）只看鍵位圖，輸入框收起來；有外接鍵盤的人自己打開 -->
+          <div class="kbd-touch-note">
+            <p>Dubeolsik is best practiced on a computer's keyboard. On a phone, typing Korean with romanization is easier.</p>
+            <a class="kbd-touch-go" href="/en/">Type with romanization</a>
+            <button type="button" class="kbd-touch-ext" id="external-keyboard">I have a keyboard attached</button>
           </div>
 
-          <div class="examples">
-            <p class="examples-label">Try it:</p>
-            <ul class="example-list">
-              <li><button type="button" data-keys="dkssudgktpy">안녕하세요</button></li>
-              <li><button type="button" data-keys="rkatkgkqslek">감사합니다</button></li>
-              <li><button type="button" data-keys="tkfkd">사랑</button></li>
-              <li><button type="button" data-keys="tkfkdgo">사랑해</button></li>
-            </ul>
+          <div class="needs-keyboard">
+            <div class="editor-wrap">
+              <div
+                id="editor"
+                class="editor"
+                tabindex="0"
+                contenteditable="true"
+                inputmode="text"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                autocomplete="off"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="Dubeolsik keyboard input"
+                data-placeholder="dkssudgktpy"
+              ></div>
+            </div>
+            <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
+
+            <div class="actions">
+              <button id="copy" type="button">Copy</button>
+              <button id="clear" type="button">Clear</button>
+            </div>
+
+            <div class="examples">
+              <p class="examples-label">Try it:</p>
+              <ul class="example-list">
+                <li><button type="button" data-keys="dkssudgktpy">안녕하세요</button></li>
+                <li><button type="button" data-keys="rkatkgkqslek">감사합니다</button></li>
+                <li><button type="button" data-keys="tkfkd">사랑</button></li>
+                <li><button type="button" data-keys="tkfkdgo">사랑해</button></li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -364,7 +373,7 @@
           <details class="faq-item">
             <summary><h3>Can I use this dubeolsik keyboard on my phone?</h3></summary>
             <p>
-              Yes. On a phone or tablet, switch to your phone's own Korean keyboard and type straight into the box (dubeolsik or cheonjiin both work), then tap Copy. If you haven't added a Korean keyboard yet: on iPhone go to Settings › General › Keyboard › Keyboards › Add New Keyboard and pick Korean; on Android (Gboard) go to Settings › Languages › Add keyboard and pick Korean.
+              You can look up the layout, but typing on it works best with a computer's keyboard. On a phone, the romanization keyboard is easier, or add your phone's own Korean keyboard: on iPhone go to Settings › General › Keyboard › Keyboards › Add New Keyboard and pick Korean; on Android (Gboard) go to Settings › Languages › Add keyboard and pick Korean. If your phone or tablet has a keyboard attached, tap “I have a keyboard attached” under the layout to type.
             </p>
           </details>
 

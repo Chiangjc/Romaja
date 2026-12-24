@@ -63,12 +63,17 @@ describe("詞頻排序", () => {
       expect(list).toContain("개울");
     });
 
-    it("照發音打的敬語句尾：字面仍是第一名，正確的詞在候選裡", () => {
-      expect(computeCandidates("hamnida")[0].hangul).toBe("함니다");
-      const typed = { hamnida: "합니다", gamsahamnida: "감사합니다", eobsseumnida: "없습니다", issseumnida: "있습니다", gungmul: "국물" };
+    it("照發音打的常見詞：正確的詞排第一，字面仍在候選裡", () => {
+      const typed = { hamnida: "합니다", gamsahamnida: "감사합니다", eobsseumnida: "없습니다", issseumnida: "있습니다", joayo: "좋아요", gwaenchanayo: "괜찮아요" };
       for (const [roman, w] of Object.entries(typed)) {
-        expect(computeCandidates(roman).map((c) => c.hangul), roman).toContain(w);
+        expect(computeCandidates(roman)[0].hangul, roman).toBe(w);
       }
+    });
+
+    it("字面本身就是詞的，不會被還原的詞擠掉", () => {
+      for (const w of ["엄마", "음악", "정말", "생명"]) expect(computeCandidates(hangulToRoman(w))[0].hangul, w).toBe(w);
+      expect(computeCandidates("gungmul").map((c) => c.hangul)).toContain("국물"); // 궁물 也收在詞表裡
+      expect(computeCandidates("hamnida").map((c) => c.hangul)).toContain("함니다");
     });
 
     it("choi：초이 第一名，최 在候選裡", () => {

@@ -3,7 +3,7 @@
 
 import "./video.css";
 import { syllableToKeys } from "@romanization/engine-dubeolsik";
-import { createDubeolsikEditor } from "../dubeolsik-editor.js";
+import { createDubeolsikEditor, isTouchOnly } from "../dubeolsik-editor.js";
 import { createEditor } from "../editor.js";
 import { currentLocale } from "../i18n.js";
 import { check, isSyllable, mask, spelling, syllableCount, type CheckResult } from "./compare.js";
@@ -57,6 +57,8 @@ const T = isEn
       typed: "You typed",
       spelling: "Spelling",
       keys: "Keys",
+      phoneKeyboard: "Korean keyboard",
+      phoneEditorLabel: "Type the Korean you hear (your phone's Korean keyboard)",
       editorLabel: { dubeolsik: "Type the Korean you hear (Dubeolsik)", romaja: "Type the Korean you hear (romanized)" },
       correct: "Correct! Press Enter for the next line.",
       wrong: (m: number, n: number) => `${m} of ${n} syllables right. Fix it and press Enter to check again, or press Enter now to move on.`,
@@ -76,6 +78,8 @@ const T = isEn
       typed: "你打的",
       spelling: "拼法",
       keys: "按鍵",
+      phoneKeyboard: "手機韓文鍵盤",
+      phoneEditorLabel: "打出聽到的韓文（手機的韓文鍵盤）",
       editorLabel: { dubeolsik: "打出聽到的韓文（두벌식）", romaja: "打出聽到的韓文（羅馬拼音）" },
       correct: "全對！按 Enter 下一句。",
       wrong: (m: number, n: number) => `${n} 個字對了 ${m} 個。改好再按 Enter 重新對答案，或直接按 Enter 下一句。`,
@@ -114,6 +118,10 @@ function start(lesson: Lesson) {
   const progress = loadJson<Progress>(progressKey, { idx: 0, firstTry: {} });
   if (progress.idx >= n) progress.idx = 0;
   saveLast(lesson.id);
+
+  // 手機、平板用自己的韓文鍵盤打，不是照實體鍵位，所以不叫두벌식，也不列英文按鍵和鍵位圖
+  const phoneKeyboard = isTouchOnly();
+  if (phoneKeyboard) $('[data-input="dubeolsik"]').textContent = T.phoneKeyboard;
 
   let revealed = 0;
   let result: CheckResult | null = null;
@@ -161,13 +169,13 @@ function start(lesson: Lesson) {
     const old = $("#editor");
     const el = old.cloneNode(false) as HTMLElement;
     old.replaceWith(el);
-    el.setAttribute("aria-label", T.editorLabel[prefs.input]);
+    el.setAttribute("aria-label", phoneKeyboard && prefs.input === "dubeolsik" ? T.phoneEditorLabel : T.editorLabel[prefs.input]);
     const common = { imeWarning: $("#ime-warning"), imeWarningText: locale.imeWarning, onSubmit: () => submit() };
     el.classList.remove("with-candidates"); // 두벌식沒有候選，不用留選單的位置
     const candidateMenu = $("#candidates");
     candidateMenu.hidden = true;
     return prefs.input === "dubeolsik"
-      ? createDubeolsikEditor(el, { ...common, onChange: () => editor && onEditorChange() })
+      ? createDubeolsikEditor(el, { ...common, latinHint: locale.latinHint, onChange: () => editor && onEditorChange() })
       : createEditor(el, { ...common, candidateMenu, onChange: () => editor && onEditorChange() });
   }
 
@@ -252,8 +260,9 @@ function start(lesson: Lesson) {
       row(T.answer, charSpans(result.answer.map((c) => ({ ch: c.ch, cls: c.status === "miss" ? "miss" : undefined }))));
       row(T.typed, charSpans(result.typed.map((c) => ({ ch: c.ch, cls: c.status === "extra" ? "extra" : undefined }))));
     }
-    if (prefs.input === "dubeolsik") row(T.keys, keySpans(current().ko), "mono keys");
-    else row(T.spelling, spelling(current().ko), "mono");
+    if (prefs.input === "dubeolsik") {
+      if (!phoneKeyboard) row(T.keys, keySpans(current().ko), "mono keys");
+    } else row(T.spelling, spelling(current().ko), "mono");
   }
 
   function render() {
@@ -264,7 +273,7 @@ function start(lesson: Lesson) {
     document.querySelectorAll<HTMLButtonElement>("[data-input]").forEach((b) => {
       b.setAttribute("aria-checked", String(b.dataset.input === prefs.input));
     });
-    kbdMap.hidden = prefs.input !== "dubeolsik";
+    kbdMap.hidden = phoneKeyboard || prefs.input !== "dubeolsik";
     // 很多綜藝、電台影片把字幕燒在畫面上：聽寫時遮住下方，對完答案再打開
     subcover.hidden = prefs.mode !== "dictation" || !!result;
     renderPrompt();

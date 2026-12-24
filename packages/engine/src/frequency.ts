@@ -7,8 +7,11 @@
 // 不在詞表裡（人名、新詞、沒收錄的詞尾變化）：用「音節接音節」的統計估計像不像韓文，
 // 統計就從同一份詞表算出來，不用另外的資料。
 
-/** 分數越高越像真的韓文 */
-export type FrequencyScore = (hangul: string) => number;
+/** 分數越高越像真的韓文；knows 回答這個詞有沒有收錄在詞表裡 */
+export interface FrequencyScore {
+  (hangul: string): number;
+  knows(hangul: string): boolean;
+}
 
 // 詞表只存順序、不存次數，次數用 Zipf 定律（1 ÷ 名次）估計；實測跟用真實次數的正確率一樣。
 const RANK_OFFSET = 10;
@@ -46,18 +49,19 @@ export function createFrequencyScore(words: string[]): FrequencyScore {
     }
   });
 
-  return (hangul) => {
+  const score = (hangul: string): number => {
     const frequency = known.get(hangul);
     if (frequency !== undefined) return Math.log(frequency / totalWords) + KNOWN_WORD_BONUS;
-    let score = 0;
+    let points = 0;
     let prev = "^";
     for (const syllable of hangul + "$") {
       const base = ((syllables.get(syllable) ?? 0) + UNSEEN) / (totalSyllables + UNSEEN * SYLLABLES);
-      score += Math.log(((pairs.get(prev + syllable) ?? 0) + SMOOTHING * base) / ((contexts.get(prev) ?? 0) + SMOOTHING));
+      points += Math.log(((pairs.get(prev + syllable) ?? 0) + SMOOTHING * base) / ((contexts.get(prev) ?? 0) + SMOOTHING));
       prev = syllable;
     }
-    return score;
+    return points;
   };
+  return Object.assign(score, { knows: (hangul: string) => known.has(hangul) });
 }
 
 // 規則排出來的第一名加一點分：分數差不多時照規則走

@@ -1,3 +1,4 @@
+import { carryText } from "./carry-text.js";
 import { createEditor } from "./editor.js";
 import { currentLocale } from "./i18n.js";
 import { loadKoreanFrequency } from "./ko-frequency.js";
@@ -17,6 +18,8 @@ const editor = createEditor(editorEl, {
   imeWarningText: locale.imeWarning,
   fillPlaceholderOnEmpty: true,
 });
+
+carryText(editor);
 
 copyBtn.addEventListener("click", async () => {
   await navigator.clipboard.writeText(editor.text());

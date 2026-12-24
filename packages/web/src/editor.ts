@@ -31,6 +31,8 @@ export interface Editor {
   clear(): void;
   /** 清空後照順序打進這些字母（範例按鈕用） */
   typeFresh(letters: string): void;
+  /** 換成這段已經確定的文字（從另一種輸入法切過來時用） */
+  setText(text: string): void;
   focus(options?: FocusOptions): void;
 }
 
@@ -360,6 +362,12 @@ export function createEditor(root: HTMLElement, options: EditorOptions): Editor 
       for (const ch of letters) {
         state = reduce(state, { type: "char", char: ch });
       }
+      render();
+    },
+    setText(text: string) {
+      // 照空白切開，使用者才點得到詞和詞之間的位置
+      const segments: Segment[] = (text.match(/\s+|\S+/g) ?? []).map((t) => ({ kind: "literal", text: t }));
+      state = { segments, cursor: segments.length, composing: null };
       render();
     },
     focus: (opts) => root.focus(opts),

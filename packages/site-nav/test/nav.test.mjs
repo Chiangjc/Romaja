@@ -35,7 +35,8 @@ describe("renderHeader", () => {
 
   it("語言收在選單裡，選單標題是目前的語言", () => {
     expect(renderHeader({ htmlPath: "/ja/index.html" })).toContain('<summary title="更多語言">日文</summary>');
-    expect(renderHeader({ htmlPath: "/en/practice/index.html" })).toContain('<summary title="More languages">Languages</summary>');
+    expect(renderHeader({ htmlPath: "/en/practice/index.html" })).toContain('<summary title="More languages">Korean</summary>');
+    expect(renderHeader({ htmlPath: "/en/privacy/index.html" })).toContain('<summary title="More languages">Languages</summary>');
   });
 
   it("隱私權頁不亮任何語言", () => {
@@ -53,7 +54,7 @@ describe("renderDirectionSwitch", () => {
 
   it("韓文打字頁：左邊可以換輸入法，⇄ 連到轉換頁", () => {
     const html = renderDirectionSwitch({ htmlPath: "/dubeolsik/index.html" });
-    expect(html).toContain('<a href="/">羅馬拼音</a><a href="/dubeolsik/" aria-current="page">두벌식</a>');
+    expect(html).toContain('<a href="/">羅馬拼音</a><a href="/dubeolsik/" class="dir-needs-kbd" aria-current="page">두벌식</a>');
     expect(html).toContain('class="dir-swap" href="/romanize/"');
   });
 

@@ -101,7 +101,9 @@ function arrowAction(state: InputState, dir: "up" | "down"): InputState {
 
 function digitAction(state: InputState, n: 1 | 2 | 3): InputState {
   if (!state.composing || state.composing.candidates.length < n) return state;
-  return { ...state, composing: { ...state.composing, selectedIndex: n - 1 } };
+  // 跟一般輸入法一樣：按數字或點選就是選定，不用再按一次確認
+  const { segments, cursor } = commitComposing({ ...state, composing: { ...state.composing, selectedIndex: n - 1 } });
+  return { segments, cursor, composing: null };
 }
 
 function escapeAction(state: InputState): InputState {

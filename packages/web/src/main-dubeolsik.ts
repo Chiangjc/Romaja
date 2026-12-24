@@ -1,3 +1,4 @@
+import { carryText } from "./carry-text.js";
 import { createDubeolsikEditor } from "./dubeolsik-editor.js";
 import { currentLocale } from "./i18n.js";
 
@@ -10,8 +11,11 @@ const copyLabel = copyBtn.textContent ?? locale.copy;
 const editor = createDubeolsikEditor(document.querySelector<HTMLDivElement>("#editor")!, {
   imeWarning: document.querySelector<HTMLParagraphElement>("#ime-warning")!,
   imeWarningText: locale.imeWarning,
+  native: false, // 手機預設只看鍵位圖；會打開輸入框的是外接鍵盤，照實體鍵位轉換
   fillPlaceholderOnEmpty: true,
 });
+
+carryText(editor);
 
 copyBtn.addEventListener("click", async () => {
   editor.finalize();
@@ -32,6 +36,12 @@ document.querySelectorAll<HTMLButtonElement>("[data-keys]").forEach((btn) => {
     editor.typeFresh(btn.dataset.keys ?? "");
     editor.focus();
   });
+});
+
+// 手機、平板接了外接鍵盤：打開輸入框（樣式在 style.css 的 .ext-kbd）
+document.querySelector("#external-keyboard")?.addEventListener("click", () => {
+  document.documentElement.classList.add("ext-kbd");
+  editor.focus();
 });
 
 // 手機上一進頁面就 focus 會直接跳出鍵盤蓋住半個畫面，只在桌機自動 focus

@@ -14,7 +14,7 @@
 /** @typedef {"type" | "romanize"} Kind */
 /** @typedef {"zh" | "en"} UiLang */
 /** @typedef {{ zh: string, en: string }} Text */
-/** @typedef {{ path: string, label: Text, title: Text, sample: [string, string] }} Tool */
+/** @typedef {{ path: string, label: Text, title: Text, sample: [string, string], needsKeyboard?: boolean }} Tool */
 
 // type：用英文鍵盤打這個語言的輸入法（可以不只一種，例如韓文有羅馬拼音和두벌식）
 // romanize：把這個語言轉成羅馬拼音的轉換頁
@@ -34,6 +34,7 @@ export const LANGUAGES = [
       },
       {
         path: "/dubeolsik/",
+        needsKeyboard: true,
         label: { zh: "두벌식", en: "Dubeolsik" },
         title: { zh: "用두벌식鍵盤打韓文", en: "Type Korean on Dubeolsik" },
         sample: ["dkssud", "안녕"],
@@ -180,7 +181,9 @@ export function renderHeader({ htmlPath }) {
 
   const inPractice = page.startsWith(PRACTICE.path);
   const practice = `<a class="header-practice" href="${localize(PRACTICE.path, ui)}" title="${esc(PRACTICE.title[ui])}"${inPractice ? ' aria-current="page"' : ""}>${esc(PRACTICE.label[ui])}</a>`;
-  const menuLabel = current ? current.lang.name[ui] : ui === "en" ? "Languages" : "語言";
+  // 練習頁目前只有韓文，選單標題跟韓文頁一致
+  const menuLang = current?.lang ?? (inPractice ? LANGUAGES.find((l) => l.id === PRACTICE.lang) : null);
+  const menuLabel = menuLang ? menuLang.name[ui] : ui === "en" ? "Languages" : "語言";
 
   const other = ui === "en" ? localize(page, "zh") : localize(page, "en");
   const toggle =
@@ -234,7 +237,9 @@ export function renderDirectionSwitch({ htmlPath }) {
       left = `<span class="dir-side dir-from">${esc(lang.type[0].label[ui])}</span>`;
     } else {
       const choices = lang.type.map((t) => {
-        const attr = t.path === page ? ' aria-current="page"' : "";
+        // 두벌식要用實體鍵盤：手機上不列出來（style.css 的 .dir-needs-kbd）
+        const cls = t.needsKeyboard ? ' class="dir-needs-kbd"' : "";
+        const attr = cls + (t.path === page ? ' aria-current="page"' : "");
         return `<a href="${esc(localize(t.path, ui))}"${attr}>${esc(t.label[ui])}</a>`;
       });
       left = `<span class="dir-side dir-from dir-choices">${choices.join("")}</span>`;

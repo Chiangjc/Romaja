@@ -17,6 +17,45 @@
   cursor: pointer;
 }
 
+.fb-btn svg {
+  display: none;
+}
+
+/* 頁面兩側沒有空白的寬度：縮成圓形圖示，往下捲時收起 */
+@media (max-width: 900px) {
+  .fb-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s;
+  }
+
+  .fb-btn svg {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .fb-btn span {
+    display: none;
+  }
+
+  .fb-btn.fb-away {
+    transform: translateY(4.5rem);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-btn {
+    transition: none;
+  }
+}
+
 .fb-btn:hover {
   background: var(--seal);
   border-color: var(--seal);

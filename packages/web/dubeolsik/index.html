@@ -60,7 +60,7 @@
             "name": "手機上可以用두벌식鍵盤嗎？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以。在手機、平板上，請切換成手機內建的韓文鍵盤，直接在框框裡打（두벌식、천지인都可以），打完按複製就能貼到別的地方。還沒裝韓文鍵盤的話：iPhone 到「設定 › 一般 › 鍵盤 › 鍵盤 › 新增鍵盤」選韓文；Android（Gboard）到「設定 › 語言 › 新增鍵盤」選韓文。"
+              "text": "可以看鍵位圖，但打字建議用電腦的實體鍵盤。手機上想打韓文，用羅馬拼音鍵盤比較方便，或是直接裝手機內建的韓文鍵盤：iPhone 到「設定 › 一般 › 鍵盤 › 鍵盤 › 新增鍵盤」選韓文；Android（Gboard）到「設定 › 語言 › 新增鍵盤」選韓文。手機或平板有外接鍵盤的話，點鍵位圖下面的「我有外接鍵盤」就能打字。"
             }
           },
           {
@@ -82,7 +82,7 @@
       <main>
         <div class="page-intro">
           <h1>用두벌식鍵盤打韓文</h1>
-          <p class="lede">官方標準두벌식鍵盤配置，網頁版直接打，不用安裝韓文輸入法。</p>
+          <p class="lede"><span class="kbd-legend-desktop">官方標準두벌식鍵盤配置，網頁版直接打，不用安裝韓文輸入法。</span><span class="kbd-legend-touch">韓國官方標準鍵盤的鍵位對照圖，查每個字母在哪個鍵上。</span></p>
           <p class="trust-line">免費・免安裝・輸入內容不外傳</p>
           <!--direction-switch-->
         </div>
@@ -91,7 +91,7 @@
           <section class="section kbd-section">
             <p class="kbd-legend">
               左上角的<span class="kbd-shift-sample">藍色小字</span>要按住 Shift 才打得出來，例如 Shift+Q 是 ㅃ。
-              <span class="kbd-legend-desktop">鍵位圖本身不能點擊輸入，請用實體鍵盤打字。</span><span class="kbd-legend-touch">在手機上請切換成手機的韓文鍵盤，直接在下面的框框裡打。</span>
+              <span class="kbd-legend-desktop">鍵位圖本身不能點擊輸入，請用實體鍵盤打字。</span>
             </p>
 
             <div class="kbd-scroll">
@@ -135,38 +135,47 @@
             </div>
           </section>
 
-          <div class="editor-wrap">
-            <div
-              id="editor"
-              class="editor"
-              tabindex="0"
-              contenteditable="true"
-              inputmode="text"
-              autocapitalize="off"
-              autocorrect="off"
-              spellcheck="false"
-              autocomplete="off"
-              role="textbox"
-              aria-multiline="true"
-              aria-label="두벌식 鍵盤輸入"
-              data-placeholder="dkssudgktpy"
-            ></div>
-          </div>
-          <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
-
-          <div class="actions">
-            <button id="copy" type="button">複製</button>
-            <button id="clear" type="button">清空</button>
+          <!-- 手機、平板（觸控、沒有滑鼠）只看鍵位圖，輸入框收起來；有外接鍵盤的人自己打開 -->
+          <div class="kbd-touch-note">
+            <p>두벌식練習建議用電腦的實體鍵盤，手機上用羅馬拼音打韓文更方便。</p>
+            <a class="kbd-touch-go" href="/">用羅馬拼音打韓文</a>
+            <button type="button" class="kbd-touch-ext" id="external-keyboard">我有外接鍵盤</button>
           </div>
 
-          <div class="examples">
-            <p class="examples-label">試試看：</p>
-            <ul class="example-list">
-              <li><button type="button" data-keys="dkssudgktpy">안녕하세요</button></li>
-              <li><button type="button" data-keys="rkatkgkqslek">감사합니다</button></li>
-              <li><button type="button" data-keys="tkfkd">사랑</button></li>
-              <li><button type="button" data-keys="tkfkdgo">사랑해</button></li>
-            </ul>
+          <div class="needs-keyboard">
+            <div class="editor-wrap">
+              <div
+                id="editor"
+                class="editor"
+                tabindex="0"
+                contenteditable="true"
+                inputmode="text"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                autocomplete="off"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="두벌식 鍵盤輸入"
+                data-placeholder="dkssudgktpy"
+              ></div>
+            </div>
+            <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
+
+            <div class="actions">
+              <button id="copy" type="button">複製</button>
+              <button id="clear" type="button">清空</button>
+            </div>
+
+            <div class="examples">
+              <p class="examples-label">試試看：</p>
+              <ul class="example-list">
+                <li><button type="button" data-keys="dkssudgktpy">안녕하세요</button></li>
+                <li><button type="button" data-keys="rkatkgkqslek">감사합니다</button></li>
+                <li><button type="button" data-keys="tkfkd">사랑</button></li>
+                <li><button type="button" data-keys="tkfkdgo">사랑해</button></li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -213,7 +222,7 @@
           <details class="faq-item">
             <summary><h3>手機上可以用두벌식鍵盤嗎？</h3></summary>
             <p>
-              可以。在手機、平板上，請切換成手機內建的韓文鍵盤，直接在框框裡打（두벌식、천지인都可以），打完按複製就能貼到別的地方。還沒裝韓文鍵盤的話：iPhone 到「設定 › 一般 › 鍵盤 › 鍵盤 › 新增鍵盤」選韓文；Android（Gboard）到「設定 › 語言 › 新增鍵盤」選韓文。
+              可以看鍵位圖，但打字建議用電腦的實體鍵盤。手機上想打韓文，用羅馬拼音鍵盤比較方便，或是直接裝手機內建的韓文鍵盤：iPhone 到「設定 › 一般 › 鍵盤 › 鍵盤 › 新增鍵盤」選韓文；Android（Gboard）到「設定 › 語言 › 新增鍵盤」選韓文。手機或平板有外接鍵盤的話，點鍵位圖下面的「我有外接鍵盤」就能打字。
             </p>
           </details>
 

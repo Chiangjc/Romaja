@@ -20,7 +20,9 @@ function byFrequency(candidates: Candidate[]): Candidate[] {
 
 /**
  * 照字面拼字的候選，加上「常見音變」猜測還原出來的候選（見 pronunciation-rules.ts）。
- * 字面候選永遠排前面，猜測還原的接在後面，用 hangul 去重——不動 engine 的排序邏輯。
+ * 字面候選排前面，猜測還原的接在後面，用 hangul 去重——不動 engine 的排序邏輯。
+ * 唯一的例外：字面的第一名不是詞表裡的詞、還原後是（gamsahamnida 的 감사함니다／감사합니다），
+ * 就把還原的排第一，不然直接按空白或複製會拿到錯字。人名、新詞的還原結果不會剛好是詞，不受影響。
  *
  * 字面候選本身有時就已經有好幾個切法歧義（跟音變無關），若直接把猜測還原的候選接在
  * 最後面再裁切到 MAX_CANDIDATES，常常會被字面的其他歧義擠出候選框。所以固定保留至少
@@ -42,7 +44,11 @@ function candidatesWithPronunciationGuesses(spelling: string): Candidate[] {
     }
   }
   const reserved = Math.min(guessed.length, frequencyScore ? 1 : MAX_CANDIDATES - 1);
-  return [...literal.slice(0, MAX_CANDIDATES - reserved), ...byFrequency(guessed)];
+  const guesses = byFrequency(guessed);
+  if (frequencyScore && guesses.length > 0 && frequencyScore.knows(guesses[0].hangul) && !(literal[0] && frequencyScore.knows(literal[0].hangul))) {
+    return [guesses[0], ...literal];
+  }
+  return [...literal.slice(0, MAX_CANDIDATES - reserved), ...guesses];
 }
 
 /**
