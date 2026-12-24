@@ -91,6 +91,7 @@
         <div class="page-intro">
           <h1>Type Korean with Romanization</h1>
           <p class="lede">Type the romanization you already know, and it converts to Korean automatically. No keyboard layout to memorize.</p>
+          <p class="trust-line">Free · No install · Your text stays in your browser</p>
           <!--direction-switch-->
         </div>
 
@@ -111,6 +112,13 @@
               aria-label="Romanization input"
               data-placeholder="annyeonghaseyo jeoneun hagsaengibnida"
             ></div>
+            <div
+              id="candidates"
+              class="candidates"
+              hidden
+              data-label="Candidates"
+              data-unreadable="This doesn't spell anything in Korean — check the spelling"
+            ></div>
           </div>
           <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
 
@@ -128,10 +136,13 @@
           <div class="examples">
             <p class="examples-label">Try it:</p>
             <ul class="example-list">
-              <li><button type="button" data-example="annyeonghaseyo">annyeonghaseyo</button></li>
-              <li><button type="button" data-example="gaeul">gaeul</button></li>
-              <li><button type="button" data-example="gamsahabnida">gamsahabnida</button></li>
+              <li><button type="button" data-example="annyeonghaseyo">annyeonghaseyo → <span lang="ko">안녕하세요</span></button></li>
+              <li><button type="button" data-example="gamsahabnida">gamsahabnida → <span lang="ko">감사합니다</span></button></li>
+              <li><button type="button" data-example="andwae">andwae → <span lang="ko">안돼</span></button></li>
+              <li><button type="button" data-example="kkochi">kkochi → <span lang="ko">꽃이</span></button></li>
+              <li><button type="button" data-example="kkoChi">kkoChi → <span lang="ko">꼬치</span></button></li>
             </ul>
+            <p class="examples-note">A capital letter starts a new syllable: <code>kkoChi</code> splits as kko-chi, so you get <span lang="ko">꼬치</span> (skewer) instead of <span lang="ko">꽃이</span>.</p>
           </div>
         </div>
 
@@ -142,7 +153,7 @@
           <ol class="steps">
             <li>Type a romanized word, like <code>annyeonghaseyo</code>.</li>
             <li>
-              When a word is ambiguous, a candidate list pops up below it:
+              When a word is ambiguous, a menu under it lists the options:
               <span class="hint-mouse">press <code>↓</code> to cycle, or press <code>1</code>/<code>2</code>/<code>3</code>
               to jump directly</span><span class="hint-touch">tap the candidate you want, then press
               <code>Enter</code> to confirm</span>. To force a specific
@@ -248,23 +259,23 @@
         <section class="section faq">
           <h2>FAQ</h2>
 
-          <div class="faq-item">
-            <h3>Do I need to install anything to use this Korean keyboard?</h3>
+          <details class="faq-item">
+            <summary><h3>Do I need to install anything to use this Korean keyboard?</h3></summary>
             <p>No. It's a web tool: open the page and start typing. No Korean IME to install, no system keyboard to switch.</p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>How is this different from installing a 두벌식 Korean keyboard layout?</h3>
+          <details class="faq-item">
+            <summary><h3>How is this different from installing a 두벌식 Korean keyboard layout?</h3></summary>
             <p>
               두벌식 means memorizing where each letter sits on the keyboard: <code>d</code> for ㅇ,
               <code>k</code> for ㅏ, and so on (see the full layout on the <a href="/en/dubeolsik/">Dubeolsik keyboard page</a>).
               This tool uses the romanization you already know instead. Type
               <code>annyeong</code> and get 안녕, no new layout to learn.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>Do I type by pronunciation or by spelling?</h3>
+          <details class="faq-item">
+            <summary><h3>Do I type by pronunciation or by spelling?</h3></summary>
             <p>
               By spelling. "Thank you" is typed <code>gamsahabnida</code>, not the way it sounds
               (<code>gamsahamnida</code>). The most common gap, nasalization at the end of polite verb endings
@@ -272,33 +283,33 @@
               turn up as a candidate, press <code>↓</code> to pick it. Other sound changes, like liaison or
               palatalization, aren't covered yet, so those still need correct spelling.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>Can it type names or new words that aren't in any dictionary?</h3>
+          <details class="faq-item">
+            <summary><h3>Can it type names or new words that aren't in any dictionary?</h3></summary>
             <p>
               Yes. It builds syllables straight from Hangul spelling rules, so
               any valid romanization works, including names, places, and words no dictionary has caught up with
               yet. Word frequencies only decide which candidate comes first; they never limit what you can type.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>Can I type Korean with romanization on my phone?</h3>
+          <details class="faq-item">
+            <summary><h3>Can I type Korean with romanization on my phone?</h3></summary>
             <p>
               Yes. Tapping the text box brings up your phone's keyboard, and you can tap a candidate to pick it
               instead of using arrow keys. Autocorrect behavior varies by keyboard app, so if a word comes out
               differently than expected, check the spelling-not-pronunciation note above.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>Is there an app?</h3>
+          <details class="faq-item">
+            <summary><h3>Is there an app?</h3></summary>
             <p>
               Not yet. You can add this page to your phone's home screen from your browser's menu, and it'll
               open with a tap, just like an app.
             </p>
-          </div>
+          </details>
         </section>
 
         <section class="section about">
@@ -320,7 +331,7 @@
           <li>No login</li>
         </ul>
         <p>This tool is still under active development. <a href="/en/privacy/">Privacy Policy</a></p>
-        <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+        <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a> · <a href="https://www.threads.com/@lalalatype" target="_blank" rel="noopener">Threads @lalalatype</a></p>
         <p>Candidate ranking uses word frequencies adapted from <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> by Hermit Dave (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>).</p>
       </footer>
     </div>

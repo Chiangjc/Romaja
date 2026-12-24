@@ -92,31 +92,73 @@ header.site-header {
   gap: 0.7rem;
 }
 
-/* 語言分頁（韓文／日文／中文／泰文）：兩個站共用同一組，由 packages/site-nav 產生 */
+/* 語言選單：標題是目前的語言，點開列出全部。由 packages/site-nav 產生 */
+
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.4rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-menu summary::after {
+  content: "▾";
+  margin-left: 0.3rem;
+}
+
+.lang-menu summary:focus-visible,
+.site-header a:focus-visible {
+  outline-color: #fff;
+}
 
 .tool-switch {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  min-width: 9rem;
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  padding: 0.3rem 0;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px rgba(20, 24, 31, 0.18);
 }
 
 .tool-switch a {
-  color: rgba(255, 255, 255, 0.7);
+  padding: 0.6rem 1rem;
+  color: var(--ink);
   font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .tool-switch a:hover {
-  color: #fff;
+  background: var(--seal-tint);
+}
+
+.site-header .tool-switch a:focus-visible {
+  outline-color: var(--seal);
+  outline-offset: -2px;
 }
 
 .tool-switch a[aria-current="page"] {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  color: var(--seal);
+  background: var(--seal-tint);
 }
 
 /* Latype Practice：不屬於語言分頁，做成外框小鈕跟分頁區隔 */
@@ -124,13 +166,13 @@ header.site-header {
 .header-practice {
   color: #fff;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   letter-spacing: 0.03em;
   text-decoration: none;
   white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: var(--radius);
-  padding: 0.22rem 0.55rem;
+  padding: 0.3rem 0.7rem;
 }
 
 .header-practice:hover,
@@ -149,11 +191,11 @@ header.site-header {
 .lang-toggle {
   color: rgba(255, 255, 255, 0.85);
   font-weight: 700;
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   letter-spacing: 0.03em;
   text-decoration: none;
   border-radius: var(--radius);
-  padding: 0.28rem 0.55rem;
+  padding: 0.35rem 0.55rem;
   white-space: nowrap;
 }
 
@@ -220,6 +262,12 @@ h1 {
   color: var(--ink-soft);
   font-size: 1rem;
   margin: 0;
+}
+
+.trust-line {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
 }
 
 /* 工具卡片：輸入框、按鈕、範例收在同一張有框線的卡片裡 */
@@ -359,26 +407,40 @@ h1 {
   }
 }
 
+/* 候選下拉選單：浮在輸入框裡、正在打的詞下面（位置由 editor.ts 算）。
+   輸入框下半部先留好選單的高度，不管打到第幾行都不會蓋住下面的「複製」 */
+.editor.with-candidates {
+  padding-bottom: 8.5rem;
+}
+
+.editor.with-candidates.empty::before {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+}
+
 .candidates {
   position: absolute;
-  top: 100%;
-  left: 0;
   z-index: 10;
-  margin-top: 0.4rem;
+  width: max-content;
+  max-width: 100%;
   background: var(--paper);
   border: 1px solid var(--grid);
   box-shadow: 2px 2px 0 rgba(20, 24, 31, 0.15);
-  font-size: 1rem;
-  overflow: hidden;
-  white-space: nowrap;
+}
+
+.candidates[hidden] {
+  display: none;
 }
 
 .candidate {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .candidate:hover {
@@ -396,7 +458,16 @@ h1 {
 }
 
 .candidate.selected .candidate-spelling {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 組不出韓文時的提示 */
+.candidate-note {
+  margin: 0;
+  padding: 0.3rem 0.9rem;
+  background: var(--warn-tint);
+  color: var(--warn-ink);
+  font-size: 0.85rem;
 }
 
 .ime-warning {
@@ -487,6 +558,18 @@ button:hover {
   background: var(--seal-tint);
   border-color: var(--grid);
   color: var(--seal);
+}
+
+.examples-note {
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.revisit-hint {
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
 }
 
 /* 使用說明 */
@@ -792,16 +875,46 @@ p code {
 
 /* 常見問題 */
 
-/* 常見問題：答案直接攤開，每題一張框線卡片 */
+/* 每題一張框線卡片，點問題展開答案（<details>） */
 
 .faq-item {
   border: 1px solid var(--border);
-  padding: 1rem 1.25rem;
-  margin-bottom: 0.75rem;
+  padding: 0 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.faq-item[open] {
+  padding-bottom: 1rem;
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--grid);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
 }
 
 .faq-item h3 {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 800;
   line-height: 1.5;
   margin: 0;
@@ -861,66 +974,32 @@ footer p {
   }
 
   .faq-item {
-    padding: 0.85rem 1rem;
+    padding-inline: 1rem;
   }
 
   .site-header-inner {
     padding: 0.6rem 1.15rem;
   }
 
-  /* 手機版 header：四個語言分頁 + 介面語言切換全部擠在一行，字級跟間距要收更小才塞得下，
-     不然英文頁的 KOREAN/JAPANESE/CHINESE/THAI 會把介面語言切換擠出畫面外 */
-
   .site-name {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
   }
 
   .header-nav {
-    gap: 0.35rem;
+    gap: 0.45rem;
   }
 
-  /* 五個語言分頁在英文頁（…VIETNAMESE、THAI）的窄螢幕上還是放不下：分頁區可以左右滑，
-     其他東西不縮；目前這一頁的分頁由 src/header.ts 捲進畫面 */
-  .header-nav {
-    min-width: 0;
+  /* 右下角的回饋按鈕（feedback.css）不要壓到卡片的字和頁尾最後一行 */
+  main .practice-promo {
+    padding-right: 5rem;
   }
 
-  .site-name,
-  .header-practice,
-  .header-divider,
-  .lang-toggle {
-    flex: none;
+  html[lang="en"] .practice-promo {
+    padding-right: 7rem;
   }
 
-  .tool-switch {
-    gap: 0.5rem;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 0.3rem 0;
-  }
-
-  .tool-switch::-webkit-scrollbar {
-    display: none;
-  }
-
-  .tool-switch a {
-    font-size: 0.6rem;
-    letter-spacing: 0.01em;
-  }
-
-  .header-divider {
-    height: 0.9rem;
-  }
-
-  .header-practice {
-    font-size: 0.6rem;
-    padding: 0.18rem 0.35rem;
-  }
-
-  .lang-toggle {
-    font-size: 0.6rem;
-    padding: 0.22rem 0.4rem;
+  footer {
+    padding-bottom: 3rem;
   }
 
   /* 두벌식鍵位圖縮小到手機一屏塞得下，不用橫向捲動或縮放就看得到整張圖 */
@@ -1104,8 +1183,36 @@ footer p {
   grid-template-columns: minmax(0, 10rem) auto minmax(0, 10rem);
   align-items: center;
   justify-content: start;
-  gap: 0.75rem;
-  margin: 1.25rem 0 0;
+  gap: 0.25rem 0.75rem;
+  margin: 1.1rem 0 0;
+}
+
+/* 「輸入」「輸出」小字在第一列，選項和 ⇄ 在第二列 */
+.dir-cap {
+  grid-row: 1;
+  grid-column: 1;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.dir-cap-to {
+  grid-column: 3;
+}
+
+.dir-side,
+.dir-swap,
+.dir-arrow {
+  grid-row: 2;
+  grid-column: 3;
+}
+
+.dir-side.dir-from {
+  grid-column: 1;
+}
+
+.dir-swap,
+.dir-arrow {
+  grid-column: 2;
 }
 
 .dir-side {
@@ -1186,19 +1293,48 @@ html[lang="en"] .direction-switch {
 }
 
 @media (max-width: 480px) {
-  .direction-switch {
-    gap: 0.5rem;
+  /* 左側放得下並排的兩種輸入法；每一頁用同樣的比例，⇄ 才會在同一個位置 */
+  .direction-switch,
+  html[lang="en"] .direction-switch {
+    grid-template-columns: minmax(0, 1.6fr) auto minmax(0, 1fr);
+    justify-content: stretch;
+    column-gap: 0.5rem;
   }
 
   .dir-side {
-    padding: 0.4rem 0.5rem;
+    padding: 0.4rem 0.3rem;
     font-size: 0.8rem;
   }
 
-  /* 窄螢幕上兩個輸入法並排塞不下（英文的 Romanization），改成上下疊 */
   .dir-side.dir-choices {
-    flex-direction: column;
     padding: 0.2rem;
+  }
+}
+
+/* 320px 左右的手機：英文的 Romanization 和 Dubeolsik 並排塞不下，改成上下疊 */
+@media (max-width: 359px) {
+  .site-header-inner {
+    padding-inline: 0.7rem;
+  }
+
+  .header-divider {
+    display: none;
+  }
+
+  .header-nav {
+    gap: 0.25rem;
+  }
+
+  .header-practice {
+    padding-inline: 0.45rem;
+  }
+
+  .site-name {
+    font-size: 0.95rem;
+  }
+
+  html[lang="en"] .dir-side.dir-choices {
+    flex-direction: column;
   }
 }
 

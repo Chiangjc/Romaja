@@ -33,6 +33,11 @@ describe("renderHeader", () => {
     expect(html).toContain('<a href="/dubeolsik/" aria-current="page">韓文</a>');
   });
 
+  it("語言收在選單裡，選單標題是目前的語言", () => {
+    expect(renderHeader({ htmlPath: "/ja/index.html" })).toContain('<summary title="更多語言">日文</summary>');
+    expect(renderHeader({ htmlPath: "/en/practice/index.html" })).toContain('<summary title="More languages">Languages</summary>');
+  });
+
   it("隱私權頁不亮任何語言", () => {
     expect(renderHeader({ htmlPath: "/privacy/index.html" })).not.toContain("aria-current");
   });
@@ -113,13 +118,13 @@ describe("泰文", () => {
 });
 
 describe("Latype Practice", () => {
-  it("頁首的練習連結只在韓文頁和練習頁出現，練習頁標成 aria-current", () => {
-    expect(renderHeader({ htmlPath: "/index.html" })).toContain('<a class="header-practice" href="/practice/">練習</a>');
-    expect(renderHeader({ htmlPath: "/en/dubeolsik/index.html" })).toContain('href="/en/practice/">Practice</a>');
+  it("頁首的練習連結每頁都有，練習頁標成 aria-current", () => {
+    expect(renderHeader({ htmlPath: "/index.html" })).toContain('<a class="header-practice" href="/practice/"');
+    expect(renderHeader({ htmlPath: "/en/dubeolsik/index.html" })).toMatch(/href="\/en\/practice\/"[^>]*>Practice<\/a>/);
     expect(renderHeader({ htmlPath: "/romanize/index.html" })).toContain("header-practice");
-    expect(renderHeader({ htmlPath: "/practice/lesson/index.html" })).toContain('class="header-practice" href="/practice/" aria-current="page"');
+    expect(renderHeader({ htmlPath: "/practice/lesson/index.html" })).toMatch(/class="header-practice" href="\/practice\/"[^>]*aria-current="page"/);
     for (const htmlPath of ["/en/ja/index.html", "/romanize/zh/index.html", "/romanize/th/index.html", "/privacy/index.html"]) {
-      expect(renderHeader({ htmlPath }), htmlPath).not.toContain("header-practice");
+      expect(renderHeader({ htmlPath }), htmlPath).toContain("header-practice");
     }
   });
 

@@ -163,9 +163,12 @@ function start(lesson: Lesson) {
     old.replaceWith(el);
     el.setAttribute("aria-label", T.editorLabel[prefs.input]);
     const common = { imeWarning: $("#ime-warning"), imeWarningText: locale.imeWarning, onSubmit: () => submit() };
+    el.classList.remove("with-candidates"); // 두벌식沒有候選，不用留選單的位置
+    const candidateMenu = $("#candidates");
+    candidateMenu.hidden = true;
     return prefs.input === "dubeolsik"
       ? createDubeolsikEditor(el, { ...common, onChange: () => editor && onEditorChange() })
-      : createEditor(el, { ...common, onChange: () => editor && onEditorChange() });
+      : createEditor(el, { ...common, candidateMenu, onChange: () => editor && onEditorChange() });
   }
 
   let editor: TypingBox = null as unknown as TypingBox;

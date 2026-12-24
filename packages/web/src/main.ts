@@ -11,6 +11,8 @@ const clearBtn = document.querySelector<HTMLButtonElement>("#clear")!;
 const copyLabel = copyBtn.textContent ?? locale.copy;
 
 const editor = createEditor(editorEl, {
+  candidateMenu: document.querySelector<HTMLElement>("#candidates")!,
+  keepVisible: copyBtn,
   imeWarning,
   imeWarningText: locale.imeWarning,
   fillPlaceholderOnEmpty: true,

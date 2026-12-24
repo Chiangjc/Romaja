@@ -2,9 +2,13 @@
 // 負責畫面（已確定的字、組字中的字、候選列）和鍵盤、滑鼠、手機軟鍵盤的事件。
 // 首頁（main.ts）和影片練習頁共用這一份，頁面只處理自己的按鈕和流程。
 
-import { initialState, reduce, toPlainText, type Action, type ComposingState, type InputState, type Segment } from "@romanization/input-state";
+import { computeCandidates, initialState, reduce, toPlainText, type Action, type ComposingState, type InputState, type Segment } from "@romanization/input-state";
 
 export interface EditorOptions {
+  /** 候選下拉選單的元素，要跟輸入框放在同一個 .editor-wrap 裡；提示文字寫在它的 data-* 上（index.html） */
+  candidateMenu: HTMLElement;
+  /** 手機鍵盤彈出時，頁面捲到這個元素也看得到（預設是輸入框，包含留給候選選單的位置） */
+  keepVisible?: HTMLElement;
   /** 系統輸入法（中日韓模式）開著時，提示文字放在這裡 */
   imeWarning?: HTMLElement;
   imeWarningText: string;
@@ -70,33 +74,94 @@ function renderComposing(composing: ComposingState): HTMLSpanElement {
     : composing.spelling;
   wrap.appendChild(text);
 
-  if (hasCandidate) {
-    const popup = document.createElement("div");
-    popup.className = "candidates";
-    composing.candidates.forEach((c, i) => {
+  return wrap;
+}
+
+/**
+ * 組不出字、而且再打下去也不會變成字（xyz），才需要提示。
+ * 詞打到一半停在子音（annyeongh）也沒有候選，接個母音就有了，不算錯。
+ */
+export function isUnreadable(spelling: string): boolean {
+  if (!spelling) return false;
+  return ["", "a", "ha"].every((rest) => computeCandidates(spelling + rest).length === 0);
+}
+
+/**
+ * 候選下拉選單：跟著正在打的詞，浮在輸入框裡面。輸入框下半部留了它的高度（style.css 的
+ * .with-candidates），所以不會蓋住下面的「複製」，出現時按鈕也不會跳動。
+ */
+function renderCandidates(menu: HTMLElement, composing: ComposingState | null) {
+  menu.innerHTML = "";
+  const candidates = composing?.converting ? composing.candidates : [];
+  if (composing && candidates.length > 0) {
+    const list = document.createElement("div");
+    list.className = "candidate-list";
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", menu.dataset.label ?? "");
+    candidates.forEach((c, i) => {
       const item = document.createElement("div");
-      item.className = "candidate" + (i === composing.selectedIndex ? " selected" : "");
+      const selected = i === composing.selectedIndex;
+      item.className = "candidate" + (selected ? " selected" : "");
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", String(selected));
       item.dataset.candidateIndex = String(i);
 
       const hangul = document.createElement("span");
       hangul.className = "candidate-hangul";
-      hangul.textContent = `${i + 1}. ${c.hangul}`;
+      hangul.lang = "ko";
+      const number = document.createElement("span");
+      number.className = "candidate-number";
+      number.textContent = `${i + 1}. `;
+      hangul.append(number, c.hangul);
 
       const spelling = document.createElement("span");
       spelling.className = "candidate-spelling";
       spelling.textContent = c.spelling;
 
       item.append(hangul, spelling);
-      popup.appendChild(item);
+      list.appendChild(item);
     });
-    wrap.appendChild(popup);
+    menu.appendChild(list);
+  } else if (composing?.converting && isUnreadable(composing.spelling)) {
+    const message = document.createElement("p");
+    message.className = "candidate-note";
+    message.textContent = menu.dataset.unreadable ?? "";
+    menu.appendChild(message);
+  } else {
+    menu.hidden = true;
+    return;
   }
+  menu.hidden = false;
+}
 
-  return wrap;
+/** 選單放在正在打的詞下面，靠右邊放不下時往左移 */
+function placeCandidates(menu: HTMLElement, root: HTMLElement) {
+  const rects = root.querySelector(".composing")?.getClientRects();
+  const wrap = menu.offsetParent?.getBoundingClientRect();
+  if (menu.hidden || !rects?.length || !wrap) return;
+  const word = rects[rects.length - 1]; // 詞太長折行時，跟著最後一行
+  menu.style.top = `${word.bottom - wrap.top + 6}px`;
+  menu.style.left = `${Math.max(0, Math.min(word.left - wrap.left, wrap.width - menu.offsetWidth))}px`;
+}
+
+/**
+ * 手機鍵盤彈出時瀏覽器只保證輸入框看得到，下面的候選選單會被鍵盤擋住：
+ * 往下捲到 target 露出來為止，但輸入框本身不能捲到頁首後面。
+ */
+function scrollAboveKeyboard(root: HTMLElement, target: HTMLElement) {
+  const viewport = window.visualViewport;
+  if (!viewport || viewport.scale > 1.05) return; // 使用者自己放大畫面時不干涉
+  const margin = 8;
+  const top = viewport.offsetTop + (document.querySelector(".site-header")?.clientHeight ?? 0) + margin;
+  const hidden = target.getBoundingClientRect().bottom + margin - (viewport.offsetTop + viewport.height);
+  const room = root.getBoundingClientRect().top - top;
+  const distance = Math.min(hidden, room);
+  if (distance > 0) window.scrollBy({ top: distance });
 }
 
 export function createEditor(root: HTMLElement, options: EditorOptions): Editor {
   let state: InputState = initialState();
+  root.classList.add("with-candidates");
 
   function render() {
     root.innerHTML = "";
@@ -115,6 +180,8 @@ export function createEditor(root: HTMLElement, options: EditorOptions): Editor 
     state.segments.slice(state.cursor).forEach((seg, i) => frag.appendChild(renderSegment(seg, state.cursor + i)));
 
     root.appendChild(frag);
+    renderCandidates(options.candidateMenu, state.composing);
+    placeCandidates(options.candidateMenu, root);
     root.classList.toggle("empty", state.segments.length === 0 && !state.composing);
     options.onChange?.(state);
   }
@@ -236,16 +303,28 @@ export function createEditor(root: HTMLElement, options: EditorOptions): Editor 
     }
   });
 
+  // 按候選時不讓輸入框失焦，手機鍵盤才不會收起來。
+  // 用 onclick 而不是 addEventListener：練習頁切換輸入法會重建輸入框，選單還是同一個元素
+  options.candidateMenu.onmousedown = (e) => e.preventDefault();
+  options.candidateMenu.onclick = (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-candidate-index]");
+    if (!el) return;
+    dispatch({ type: "digit", n: (Number(el.dataset.candidateIndex) + 1) as 1 | 2 | 3 });
+    root.focus({ preventScroll: true });
+  };
+
+  window.addEventListener("resize", () => {
+    if (root.isConnected) placeCandidates(options.candidateMenu, root);
+  });
+
+  window.visualViewport?.addEventListener("resize", () => {
+    if (!root.isConnected || document.activeElement !== root) return;
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    scrollAboveKeyboard(root, options.keepVisible ?? root);
+  });
+
   root.addEventListener("click", (e) => {
     const target = e.target as HTMLElement;
-
-    const candidateEl = target.closest<HTMLElement>("[data-candidate-index]");
-    if (candidateEl) {
-      const n = (Number(candidateEl.dataset.candidateIndex) + 1) as 1 | 2 | 3;
-      dispatch({ type: "digit", n });
-      root.focus();
-      return;
-    }
 
     const segEl = target.closest<HTMLElement>("[data-segment-index]");
     if (segEl) {

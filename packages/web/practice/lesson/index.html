@@ -64,6 +64,13 @@
               autocomplete="off"
               role="textbox"
             ></div>
+            <div
+              id="candidates"
+              class="candidates"
+              hidden
+              data-label="候選字"
+              data-unreadable="這串字組不出韓文，檢查一下拼法"
+            ></div>
           </div>
           <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
 
@@ -128,6 +135,7 @@
       <footer>
         <p>影片由 YouTube 播放，版權屬原頻道。 <a href="/practice/">Latype Practice</a></p>
         <p>候選排序用的詞頻整理自 <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a>（Hermit Dave，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>）。</p>
+        <p><a href="https://www.threads.com/@lalalatype" target="_blank" rel="noopener">Threads @lalalatype</a></p>
       </footer>
     </div>
     <script type="module" src="/src/video/practice.ts"></script>

@@ -94,6 +94,7 @@
           <p class="lede">
             打羅馬拼音，自動轉成韓文，不用另外背鍵盤位置。
           </p>
+          <p class="trust-line">免費・免安裝・輸入內容不外傳</p>
           <!--direction-switch-->
         </div>
 
@@ -114,6 +115,13 @@
               aria-label="羅馬拼音輸入"
               data-placeholder="annyeonghaseyo jeoneun hagsaengibnida"
             ></div>
+            <div
+              id="candidates"
+              class="candidates"
+              hidden
+              data-label="候選字"
+              data-unreadable="這串字組不出韓文，檢查一下拼法"
+            ></div>
           </div>
           <p id="ime-warning" class="ime-warning" aria-live="polite"></p>
 
@@ -131,12 +139,13 @@
           <div class="examples">
             <p class="examples-label">試試看：</p>
             <ul class="example-list">
-              <li><button type="button" data-example="annyeonghaseyo">annyeonghaseyo</button></li>
-              <li><button type="button" data-example="gaeul">gaeul</button></li>
-              <li><button type="button" data-example="gamsahabnida">gamsahabnida</button></li>
-              <li><button type="button" data-example="andwae">andwae</button></li>
-              <li><button type="button" data-example="gochI">gochI</button></li>
+              <li><button type="button" data-example="annyeonghaseyo">annyeonghaseyo → <span lang="ko">안녕하세요</span></button></li>
+              <li><button type="button" data-example="gamsahabnida">gamsahabnida → <span lang="ko">감사합니다</span></button></li>
+              <li><button type="button" data-example="andwae">andwae → <span lang="ko">안돼</span></button></li>
+              <li><button type="button" data-example="kkochi">kkochi → <span lang="ko">꽃이</span></button></li>
+              <li><button type="button" data-example="kkoChi">kkoChi → <span lang="ko">꼬치</span></button></li>
             </ul>
+            <p class="examples-note">大寫字母代表「從這裡開始新的音節」：<code>kkoChi</code> 切成 kko-chi，所以是 <span lang="ko">꼬치</span>（串燒），不是 <span lang="ko">꽃이</span>。</p>
           </div>
         </div>
 
@@ -147,7 +156,7 @@
           <ol class="steps">
             <li>打羅馬拼音，例如 <code>annyeonghaseyo</code>。</li>
             <li>
-              遇到有歧義的字，下面會浮出候選框：<span class="hint-mouse">按 <code>↓</code> 切換，或直接按數字鍵
+              遇到有歧義的字，下面會跳出選單列出不同切法：<span class="hint-mouse">按 <code>↓</code> 切換，或直接按數字鍵
               <code>1</code>/<code>2</code>/<code>3</code></span><span class="hint-touch">輕觸想選的候選字，再按
               <code>Enter</code> 確定</span>。想指定切法就把下一個字的第一個字母打大寫，例如
               <code>gaEul</code> 一定會切成「가」＋「을」，比打連字號快；打連字號 <code>ga-eul</code> 效果一樣，兩種都可以。
@@ -250,44 +259,44 @@
         <section class="section faq">
           <h2>常見問題</h2>
 
-          <div class="faq-item">
-            <h3>韓文鍵盤要下載或安裝才能用嗎？</h3>
+          <details class="faq-item">
+            <summary><h3>韓文鍵盤要下載或安裝才能用嗎？</h3></summary>
             <p>不用。這版線上韓文羅馬鍵盤是網頁版工具，打開就能打字，不用另外裝韓文輸入法，也不用去系統設定切換鍵盤。</p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>跟安裝두벌식韓文輸入法有什麼不同？</h3>
+          <details class="faq-item">
+            <summary><h3>跟安裝두벌식韓文輸入法有什麼不同？</h3></summary>
             <p>
               두벌식要先背熟每個字母在鍵盤上的位置，例如 <code>d</code> 對應 ㅇ、<code>k</code> 對應
               ㅏ（<a href="/dubeolsik/">두벌식鍵盤頁</a>有整張圖）。這個工具直接吃你已經會的羅馬拼音，打
               <code>annyeong</code> 就出안녕，不用重新背一套鍵盤位置。
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>要照發音打還是照拼字打韓文？</h3>
+          <details class="faq-item">
+            <summary><h3>要照發音打還是照拼字打韓文？</h3></summary>
             <p>
               預設照拼字打，例如「感謝」要打 <code>gamsahabnida</code>，不是唸起來的
               <code>gamsahamnida</code>。不過「-습니다/-ㅂ니다」這種敬語句尾的鼻音化最常見，就算打成
               <code>gamsahamnida</code>，候選字裡通常也找得到감사합니다，按 <code>↓</code>
               選就好；連音、口蓋音化這些其他音變目前還沒處理，遇到還是得照拼字打。
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>人名或字典查不到的新詞也打得出來嗎？</h3>
+          <details class="faq-item">
+            <summary><h3>人名或字典查不到的新詞也打得出來嗎？</h3></summary>
             <p>打得出來。這個工具是照韓文拼字規則直接組字，任何合法的羅馬拼音都能轉，包含人名、地名、還沒收錄的新詞。常用詞的詞頻只用來決定哪個候選排在前面，不會限制你能打什麼。</p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>手機上可以用羅馬拼音打韓文嗎？</h3>
+          <details class="faq-item">
+            <summary><h3>手機上可以用羅馬拼音打韓文嗎？</h3></summary>
             <p>可以。點一下文字框就會叫出手機鍵盤，直接打字；手機沒有方向鍵，改成用點的來選候選字。不同廠牌鍵盤的自動校正行為不太一樣，如果打出來的字跟預期不同，可以參考上面「照拼寫打，不是照發音打」的說明。</p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>有 app 嗎？</h3>
+          <details class="faq-item">
+            <summary><h3>有 app 嗎？</h3></summary>
             <p>目前沒有獨立 app，但可以用瀏覽器的「加入主畫面」功能，把這個網頁加到手機桌面，圖示點下去就直接打開，用起來跟 app 差不多。</p>
-          </div>
+          </details>
         </section>
 
         <section class="section about">
@@ -307,7 +316,7 @@
           <li>免登入</li>
         </ul>
         <p>此工具仍在開發中，功能會持續調整。 <a href="/privacy/">隱私權政策</a></p>
-        <p>有建議或發現問題？<a href="mailto:contact@latype.com?subject=latype%20%E5%9B%9E%E9%A5%8B">寄信給我</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+        <p>有建議或發現問題？<a href="mailto:contact@latype.com?subject=latype%20%E5%9B%9E%E9%A5%8B">寄信給我</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a> · <a href="https://www.threads.com/@lalalatype" target="_blank" rel="noopener">Threads @lalalatype</a></p>
         <p>候選排序用的詞頻整理自 <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a>（Hermit Dave，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>）。</p>
       </footer>
     </div>

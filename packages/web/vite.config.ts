@@ -30,7 +30,7 @@ function thaiKeyboard(): Plugin {
   };
 }
 
-// 每一頁右下角的回饋按鈕：把 src/feedback.ts 插進所有頁面（順便插 src/header.ts）。
+// 每一頁右下角的回饋按鈕：把 src/feedback.ts 插進所有頁面（順便插 src/header.ts、src/revisit-hint.ts）。
 // 開發時沒有 Worker，/api/feedback 由這裡假裝收下，內容印在 dev server 的 log。
 function feedback(): Plugin {
   return {
@@ -40,6 +40,7 @@ function feedback(): Plugin {
       handler: () => [
         { tag: "script", attrs: { type: "module", src: "/src/feedback.ts" }, injectTo: "body" },
         { tag: "script", attrs: { type: "module", src: "/src/header.ts" }, injectTo: "body" },
+        { tag: "script", attrs: { type: "module", src: "/src/revisit-hint.ts" }, injectTo: "body" },
       ],
     },
     configureServer(server) {

@@ -5,7 +5,7 @@
 // 之後加語言或工具只改 LANGUAGES。
 //
 // 導覽的邏輯是「先選語言，再選工具」：
-// - 頁首：所有頁面一模一樣的語言分頁。換語言時，打字的人繼續打字、轉換的人繼續轉換；
+// - 頁首：「練習」和收著所有語言的選單（標題是目前的語言）。換語言時，打字的人繼續打字、轉換的人繼續轉換；
 //   那個語言沒有同一種工具，才換到另一種。
 // - ⇄ 方向切換列：放在 h1 上面，左右兩側是輸入和輸出，⇄ 連到反方向的工具；
 //   打字頁左側可以直接換輸入法（韓文的羅馬拼音／두벌식）。只有一個方向的語言不顯示。
@@ -114,8 +114,8 @@ export const LANGUAGES = [
   },
 ];
 
-// Latype Practice：看韓文影片練打字。目前只有韓文，所以頁首的「練習」按鈕和導流卡片只出現在韓文頁
-// （和練習頁本身）；工具清單每頁都有，讓其他語言的頁面也連得到。
+// Latype Practice：看韓文影片練打字。目前只有韓文，所以導流卡片只出現在韓文頁；
+// 頁首的「練習」按鈕和工具清單每頁都有。
 export const PRACTICE = {
   path: "/practice/",
   lang: "ko",
@@ -179,10 +179,8 @@ export function renderHeader({ htmlPath }) {
   });
 
   const inPractice = page.startsWith(PRACTICE.path);
-  const showPractice = inPractice || current?.lang.id === PRACTICE.lang;
-  const practice = showPractice
-    ? `\n          <a class="header-practice" href="${localize(PRACTICE.path, ui)}"${inPractice ? ' aria-current="page"' : ""}>${esc(PRACTICE.label[ui])}</a>`
-    : "";
+  const practice = `<a class="header-practice" href="${localize(PRACTICE.path, ui)}" title="${esc(PRACTICE.title[ui])}"${inPractice ? ' aria-current="page"' : ""}>${esc(PRACTICE.label[ui])}</a>`;
+  const menuLabel = current ? current.lang.name[ui] : ui === "en" ? "Languages" : "語言";
 
   const other = ui === "en" ? localize(page, "zh") : localize(page, "en");
   const toggle =
@@ -194,9 +192,13 @@ export function renderHeader({ htmlPath }) {
       <div class="site-header-inner">
         <a class="site-name" href="${localize("/", ui)}">latype</a>
         <div class="header-nav">
-          <nav class="tool-switch" aria-label="${ui === "en" ? "Language" : "語言"}">
+          ${practice}
+          <details class="lang-menu">
+            <summary title="${ui === "en" ? "More languages" : "更多語言"}">${esc(menuLabel)}</summary>
+            <nav class="tool-switch" aria-label="${ui === "en" ? "Language" : "語言"}">
 ${tabs.join("\n")}
-          </nav>${practice}
+            </nav>
+          </details>
           <span class="header-divider" aria-hidden="true"></span>
           ${toggle}
         </div>
@@ -218,6 +220,11 @@ export function renderDirectionSwitch({ htmlPath }) {
   const name = lang.name[ui];
   const roman = lang.roman[ui];
 
+  // 兩側上面的小字：哪邊是輸入、哪邊是輸出
+  const captions = ui === "en"
+    ? '<span class="dir-cap">You type</span><span class="dir-cap dir-cap-to">You get</span>'
+    : '<span class="dir-cap">輸入</span><span class="dir-cap dir-cap-to">輸出</span>';
+
   let left;
   let right;
   let swapHref;
@@ -237,6 +244,7 @@ export function renderDirectionSwitch({ htmlPath }) {
       // 沒有反方向的語言：只標輸入 → 輸出，不放 ⇄
       const label = ui === "en" ? "Direction" : "轉換方向";
       return `<nav class="direction-switch" aria-label="${label}">
+          ${captions}
           ${left}
           <span class="dir-arrow" aria-hidden="true">→</span>
           ${right}
@@ -252,6 +260,7 @@ export function renderDirectionSwitch({ htmlPath }) {
   }
   const label = ui === "en" ? "Direction" : "轉換方向";
   return `<nav class="direction-switch" aria-label="${label}">
+          ${captions}
           ${left}
           <a class="dir-swap" href="${esc(swapHref)}" title="${esc(swapLabel)}" aria-label="${esc(swapLabel)}">⇄</a>
           ${right}

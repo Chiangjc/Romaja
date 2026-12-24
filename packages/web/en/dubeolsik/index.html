@@ -99,6 +99,7 @@
         <div class="page-intro">
           <h1>Type Korean on Dubeolsik</h1>
           <p class="lede">South Korea's official keyboard layout, typed right in your browser — no Korean IME to install.</p>
+          <p class="trust-line">Free · No install · Your text stays in your browser</p>
           <!--direction-switch-->
         </div>
 
@@ -317,31 +318,31 @@
         <section class="section faq">
           <h2>FAQ</h2>
 
-          <div class="faq-item">
-            <h3>Do I need to install anything to use this dubeolsik keyboard?</h3>
+          <details class="faq-item">
+            <summary><h3>Do I need to install anything to use this dubeolsik keyboard?</h3></summary>
             <p>No. It's a web tool — open the page and type on your real keyboard. No Korean IME to install, no system keyboard to switch.</p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>What does dubeolsik mean?</h3>
+          <details class="faq-item">
+            <summary><h3>What does dubeolsik mean?</h3></summary>
             <p>
               두벌식 means "two-set": one set of keys for consonants and one for vowels. A final consonant reuses the same key as the
               starting consonant, and the keyboard works out which one you meant. The less common 세벌식 ("three-set") layout gives
               final consonants their own keys instead.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>Why did my last consonant jump to the next syllable?</h3>
+          <details class="faq-item">
+            <summary><h3>Why did my last consonant jump to the next syllable?</h3></summary>
             <p>
               That's normal dubeolsik behaviour. A consonant typed after a vowel is held as a possible final; if a vowel comes next, it
               moves over to start a new syllable. <code>gks</code> is 한, but <code>gksk</code> is 하나. Keep typing and the word sorts
               itself out.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>How is this different from the romanization keyboard?</h3>
+          <details class="faq-item">
+            <summary><h3>How is this different from the romanization keyboard?</h3></summary>
             <p>
               Dubeolsik is South Korea's official layout: every physical key maps to one fixed consonant or vowel,
               so typing is deterministic with no candidates to pick — but you have to know or reference the layout.
@@ -349,31 +350,31 @@
               memorize, but occasionally needs a candidate pick with the down arrow. Use whichever you're more
               comfortable with.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>I typed something and got the wrong result — what happened?</h3>
+          <details class="faq-item">
+            <summary><h3>I typed something and got the wrong result — what happened?</h3></summary>
             <p>
               Dubeolsik is a fixed key mapping, so the usual culprit is a missed <code>Shift</code> (the doubled
               consonants ㄲㄸㅃㅆㅉ and vowels ㅒㅖ all need Shift) or a misread key. Check the diagram above to
               confirm.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>Can I use this dubeolsik keyboard on my phone?</h3>
+          <details class="faq-item">
+            <summary><h3>Can I use this dubeolsik keyboard on my phone?</h3></summary>
             <p>
               Yes. On a phone or tablet, switch to your phone's own Korean keyboard and type straight into the box (dubeolsik or cheonjiin both work), then tap Copy. If you haven't added a Korean keyboard yet: on iPhone go to Settings › General › Keyboard › Keyboards › Add New Keyboard and pick Korean; on Android (Gboard) go to Settings › Languages › Add keyboard and pick Korean.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <h3>Is there an app?</h3>
+          <details class="faq-item">
+            <summary><h3>Is there an app?</h3></summary>
             <p>
               Not yet. You can add this page to your phone's home screen from your browser's menu, and it'll open
               with a tap, just like an app.
             </p>
-          </div>
+          </details>
         </section>
 
         <section class="section about">
@@ -397,7 +398,7 @@
           <li>No login</li>
         </ul>
         <p>This tool is still in development and will keep changing. <a href="/en/privacy/">Privacy policy</a></p>
-        <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+        <p>Have a suggestion or found a bug? <a href="mailto:contact@latype.com?subject=latype%20feedback">Email me</a> · <a href="https://github.com/Chiangjc/Romaja/issues" target="_blank" rel="noopener">GitHub Issues</a> · <a href="https://www.threads.com/@lalalatype" target="_blank" rel="noopener">Threads @lalalatype</a></p>
       </footer>
     </div>
     <script type="module" src="../../src/main-dubeolsik.ts"></script>
